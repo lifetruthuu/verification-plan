@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T20:14:14.938Z",
+  "generatedAt": "2026-11-29T07:37:39.288Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -245,14 +245,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Rcu paper single link",
       "body": "- Complete explicit-context RCU proofs connecting IRC11 histories, reader protection, grace periods, and reclamation.\n- Add single-owning-link acceptance tests and eight negative regression checks.\n- Limit callback trust to allocation/type erasure, one-shot dispatch, and matching Box recovery. Kernel scheduler/preemption wiring remains out of scope.",
       "url": "https://github.com/asterinas/vostd/pull/860",
-      "updatedAt": "2026-11-18T09:55:38Z",
+      "updatedAt": "2026-11-28T20:24:34Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -767,7 +767,7 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Add initial specs for TLB",
       "body": "As the title shows.",
       "url": "https://github.com/asterinas/vostd/pull/935",
-      "updatedAt": "2026-11-28T08:20:15Z",
+      "updatedAt": "2026-11-28T20:50:45Z",
       "mergedAt": "2026-11-28T08:20:15Z",
       "closedAt": "2026-11-28T08:20:15Z",
       "mergeCommit": "2c26ce5158e36c7e3898f46aa8ef74313a3e45c2",
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1206,7 +1206,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1410,25 +1410,18 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 1000,
-      "title": "Sync the cargo workspace setting with the latest Asterinas and bump version to 0.19.0",
-      "url": "https://github.com/asterinas/vostd/pull/1000",
-      "head": "d8d2bd592bb701dcaa8e7b249797f9c89cb0f974",
-      "updatedAt": "2026-11-28T15:24:52Z"
-    },
-    {
       "n": 999,
-      "title": "prove: verify bzImage boot-params record layouts",
+      "title": "prove: specify bzImage boot-params record layouts",
       "url": "https://github.com/asterinas/vostd/pull/999",
       "head": "486686e40a2791f9856e67a96f6a3373dc2a7efe",
-      "updatedAt": "2026-11-28T10:41:04Z"
+      "updatedAt": "2026-11-29T00:26:54Z"
     },
     {
       "n": 997,
-      "title": "prove: verify x86 bzImage EFI-to-E820 memory type mapping",
+      "title": "prove: specify x86 bzImage EFI-to-E820 memory type mapping",
       "url": "https://github.com/asterinas/vostd/pull/997",
       "head": "27cc2b963bcaeabba7e2f73790fed6a1d74409ff",
-      "updatedAt": "2026-11-28T09:05:28Z"
+      "updatedAt": "2026-11-29T00:28:26Z"
     },
     {
       "n": 995,
