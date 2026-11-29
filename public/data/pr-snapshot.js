@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T07:37:39.288Z",
+  "generatedAt": "2026-11-29T20:39:13.489Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -133,19 +133,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 720,
       "kind": "open",
       "draft": false,
-      "head": "d52f5863bd8e750955b274f45eb136aefbc5d9df",
+      "head": "e56eb1c213c308353167aa72db64559c40fd8bd2",
       "title": "TypeId in Verus to support `Any`",
       "body": "This PR won't run on stock Verus. In order to run it, first apply `patches/0001-verus-type-identity.patch` to the Verus tree. That patch adds a `TypeIdSpec` type to Verus, such that each registered type in the program receives a unique ID. We then consume that ID in the `Any` trait, which exposes it as an exec object. The payoff can be seen in `Frame<dyn AnyFrameMeta>::try_from`, which casts the meta up to an `Any` and then checks its type ID and casts it down to the target type if correct.\r\n\r\nOne remaining gap in this setup is the up-cast. In Rust it is allowed as a normal cast, because `AnyFrameMeta: Any`. Verus forbids using user-defined traits as supertraits of traits that will have `dyn` usage. The current approach is to put the equivalent method in `AnyFrameMeta`.",
       "url": "https://github.com/asterinas/vostd/pull/720",
-      "updatedAt": "2026-11-19T01:49:14Z",
+      "updatedAt": "2026-11-29T18:33:29Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
-      "ciState": "UNKNOWN",
+      "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
-      "ci": "未知"
+      "gate": "UNSTABLE",
+      "ci": "失败"
     },
     {
       "n": 802,
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -835,18 +835,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 940,
       "kind": "open",
       "draft": false,
-      "head": "3b6ea6f946a35ad6965fa5a785003129ca367e7d",
+      "head": "2ef207606e1ff3e038008aff8df1cfad99fbf7fd",
       "title": "prove: verify RISC-V ISA extension parsers",
-      "body": "## Summary\r\n\r\nVerify the RISC-V ISA extension parsers (`parse_isa_string` and `parse_isa_extensions_list`) and the `EXTENSION_TABLE` lookup table in `ostd::arch::riscv::cpu::extension`, backed by centralized `fdt::node::NodeProperty` external specifications in `vstd_extra::external::fdt`, reusable UTF-8 string lemmas in `vstd_extra::external::str`, and the existing verified `bitflags` crate.\r\n\r\n## Specification Models & Contracts\r\n\r\n| Item | What It Provides |\r\n| --- | --- |\r\n| `ExNodeProperty<'a>` / `trim_trailing_nul_len` / `lemma_trim_trailing_nul_len` / `NodeProperty::as_str` (`vstd_extra::external::fdt`) | Exposes `fdt::node::NodeProperty<'a>` (`name`, `value`), defines deterministic recursive `trim_trailing_nul_len(b: Seq<u8>) -> int` (with boundary lemma `lemma_trim_trailing_nul_len`), and specifies `NodeProperty::as_str` against `fdt 0.1.5`: returns `Some(s)` iff `valid_utf8(prop.value@)`, with `s.spec_bytes() == prop.value@[..trim_trailing_nul_len(prop.value@)]`; annotated with `opens_invariants none` and `no_unwind`. |\r\n| UTF-8 string lemmas (`vstd_extra::external::str`) | Reusable `pub proof fn`s (`lemma_str_bytes_eq_iff_view_eq`, `lemma_single_byte_str`, `lemma_encode_utf8_contains_ascii`, `lemma_ascii_char_boundary_after`) built on `vstd::utf8` lemmas. |\r\n| `isa_start` / `first_end` (private `spec fn`) | Uses `Seq::is_prefix_of` to model the optional `\"rv32\"` or `\"rv64\"` prefix skip. Models the end of the first `_`-delimited segment (single-letter extensions). |\r\n| `name_at` / `has_name` (private `spec fn`) | Specifies an occurrence of byte sequence `name` within `b[lo..hi)` bounded by `delim` (or range boundaries), or at any position when `delim` is `None`. |\r\n| `recognized` (private `spec fn`) | Distinguishes the two device-tree formats: `riscv,isa` (reusing `trim_trailing_nul_len`, matching single-byte names in `[isa_start, first_end)` or `_`-delimited names after `first_end`) vs. `riscv,isa-extensions` (NUL-delimited names across the full byte slice). |\r\n| `bits_for` / `table_bits` (private `spec fn`) | Canonical `Seq::fold_left` bitwise union of `e.flag.bits()` over all entries in `extension_table()` matching `recognized`. |\r\n| `extension_table()` (private opaque `spec fn`) | Macro-generated `Seq<ExtensionData>` matching `EXTENSION_TABLE`, paired with `lemma_extension_table_wf` (proving all 82 names are non-empty, `<= usize::MAX`, free of `0u8`/`b'_'`, and pairwise distinct). |\r\n\r\nAll parser specification helpers remain private to `ostd::arch::riscv::cpu::extension`. `IsaExtensions` uses the existing verified `bitflags` crate (`empty`, `union`, `bits`, `from_bits_retain`) without modifying `verified_libs/bitflags`.\r\n\r\nEach extension lookup records its result in a ghost variable and invokes its step lemma after the branches rejoin. The step lemmas use the fixed extension table directly, and the single-character step reuses vstd’s `lemma_seq_contains_after_push`. A shared proof connects `Seq::is_prefix_of` to the slice comparison used by the executable prefix checks.\r\n\r\n## Verified Scope\r\n\r\n| Function / Entry | Module | Contract / Scope |\r\n| --- | --- | --- |\r\n| `parse_isa_string` | `ostd::arch::riscv::cpu::extension` | `requires valid_utf8(isa.value@)` and `returns IsaExtensions::from_bits_retain(table_bits(isa.value@, true))`, preserving the original `isa.as_str().unwrap()`. (`no_unwind` is blocked by upstream callees lacking `no_unwind`: `<[T]>::starts_with`, `<[T]>::iter`, `vstd::array::array_as_slice`, `str::split_at`, `ForLoopGhostIterator::next`, `Iterator::find`, `Option::unwrap`, and `bitflags` methods.) |\r\n| `parse_isa_extensions_list` | `ostd::arch::riscv::cpu::extension` | Accepts arbitrary byte slices and specifies `returns IsaExtensions::from_bits_retain(table_bits(isa_extensions.value@, false))`. (`no_unwind` is similarly blocked by `Index::index`, `<[T]>::iter`, `Iterator::find`, and `bitflags` methods.) |\r\n| `EXTENSION_TABLE` | `ostd::arch::riscv::cpu::extension` | Preserves the original slice type `exec const EXTENSION_TABLE: &[ExtensionData]` with `ensures EXTENSION_TABLE@ == extension_table()`. |\r\n| `init` / `has_extensions` / `GLOBAL_ISA_EXTENSIONS` | `ostd::arch::riscv::cpu::extension` | **Unverified** — kept commented out (deferred until `DEVICE_TREE` and `spin::Once` integration). |\r\n\r\n## Executable Code Changes & Justifications\r\n\r\nThe `Origin Rust:` blocks document the executable changes and retain the original parser code.\r\n\r\n- **Enable `arch::riscv::cpu::extension` in place**: Splits the commented block in `ostd/src/arch/riscv/mod.rs` to enable `pub(crate) mod cpu;` (leaving `boot`, `device`, and `iommu` commented out), and comments out `pub mod context;` and `pub mod local;` in `ostd/src/arch/riscv/cpu/mod.rs` so only the already-uncommented `pub mod extension;` is verified.\r\n- **Verified `bitflags` `union` (`extensions = extensions.union(ext_data.flag)`)**: Replaces `|=` with `.union(...)` because `BitOrAssign` contracts for `bitflags` are split out into a separate follow-up PR; runtime bit semantics are identical.\r\n- **`str::starts_with` / `str::split('_')` in `parse_isa_string`**: Replaced with `isa_str.as_bytes().starts_with(b\"rv32\") || isa_str.as_bytes().starts_with(b\"rv64\")` and bounded `b'_'` scans with chained `str::split_at`, while preserving the original `isa.as_str().unwrap()`, `ext_start >= isa_str.len()` early return, `for ch in first_part.chars()`, and both direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(...)` lookups (including the original closures `|e| e.name.len() == 1 && e.name.chars().next() == Some(ch)` and `|e| e.name == part`) without extra executable lookup temporaries.\r\n  - *Why not specify the original callees directly*: `str::starts_with` and `str::split` are generic over the unstable `core::str::pattern::Pattern` trait; `str` range indexing (`&isa_str[a..b]`) lacks an `assume_specification` for `<str as Index<I>>::index` in vendored `vstd` (and `SliceIndex::index` requires unstable `slice_index_methods`), whereas `str::split_at` is stable, O(1), and fully specified. Since `\"rv32\"`, `\"rv64\"`, and `b'_'` are ASCII, byte-level prefix checks and `b'_'` splits coincide identically with UTF-8 char boundaries and `str::split('_')`.\r\n- **`slice::split(|&b| b == 0)` in `parse_isa_extensions_list`**: Replaced with a bounded `0u8` scan while keeping `if !str.is_empty()`, `core::str::from_utf8(str)`, and the direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(|e| e.name == ext_name)` lookup intact without extra executable lookup temporaries.\r\n  - *Why not specify `slice::split` directly*: `<[T]>::split` and `core::slice::Split` are not specified in vendored `vstd`; adding a complete lazy `FnMut` iterator adapter contract in `vstd_extra` is deferred to a follow-up. The bounded scan visits the exact same NUL-delimited sub-slices in order.\r\n- **Centralized `fdt` external spec (`vstd_extra::external::fdt`)**: Placed `ExNodeProperty`, `trim_trailing_nul_len`, `lemma_trim_trailing_nul_len`, and `assume_specification[NodeProperty::as_str]` in `verified_libs/vstd_extra/src/external/fdt.rs` with `fdt = \"=0.1.5\"` in `verified_libs/vstd_extra/Cargo.toml` (matching `ostd`'s existing lockfile version with zero transitive dependencies, and pinned with `=` like `acpi = \"=5.2.0\"` so patch updates cannot silently invalidate the audited boundary).\r\n- **Prover isolation for `Segment::next` (`ostd/src/mm/frame/segment.rs`)**: Adds `#[verifier::spinoff_prover]` on `Segment::next` to prevent an rlimit regression caused by SMT declaration-order changes when `arch::riscv::cpu::extension` is enabled.\r\n\r\n## Trusted Boundaries & Deferred Scope\r\n\r\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `admit()`, `assume()`, `#[verifier::external_body]`, or `#[verifier::rlimit]`. The only new trusted boundary is `verified_libs/vstd_extra/src/external/fdt.rs` (`ExNodeProperty` and `assume_specification[NodeProperty::as_str]`), audited directly against `fdt 0.1.5` (`src/node.rs:495-497`).\r\n- **Bitflags improvements split out**: Unrelated `verified_libs/bitflags/src/lib.rs` contract additions (`from_name`, `*AssignSpecImpl`, open `known_bits`/`unknown_bits`, etc.) from the earlier draft have been removed from this PR and separated into an independent follow-up branch/PR (`prove: complete verified bitflags contracts`).\r\n- **Deferred / out of scope**:\r\n  - `init()`, `has_extensions()`, and `GLOBAL_ISA_EXTENSIONS` remain commented out pending `DEVICE_TREE` and `spin::Once` verification on RISC-V.\r\n  - `ostd::arch::riscv::cpu::{context, local}` and `ostd::arch::riscv::{boot, device, iommu}` remain disabled.",
+      "body": "## Summary\r\n\r\nVerify the RISC-V ISA extension parsers (`parse_isa_string` and `parse_isa_extensions_list`) and the `EXTENSION_TABLE` lookup table in `ostd::arch::riscv::cpu::extension`, backed by centralized `fdt::node::NodeProperty` external specifications in `vstd_extra::external::fdt`, reusable UTF-8 string lemmas in `vstd_extra::external::str`, and the existing verified `bitflags` crate.\r\n\r\n## Specification Models & Contracts\r\n\r\n| Item | What It Provides |\r\n| --- | --- |\r\n| `ExNodeProperty<'a>` / `trim_trailing_nul_len` / `lemma_trim_trailing_nul_len` / `NodeProperty::as_str` (`vstd_extra::external::fdt`) | Exposes `fdt::node::NodeProperty<'a>` (`name`, `value`), defines deterministic recursive `trim_trailing_nul_len(b: Seq<u8>) -> int` (with boundary lemma `lemma_trim_trailing_nul_len`), and specifies `NodeProperty::as_str` against `fdt 0.1.5`: returns `Some(s)` iff `valid_utf8(prop.value@)`, with `s.spec_bytes() == prop.value@[..trim_trailing_nul_len(prop.value@)]`; annotated with `opens_invariants none` and `no_unwind`. |\r\n| UTF-8 string lemmas (`vstd_extra::external::str`) | Reusable `pub proof fn`s (`lemma_str_bytes_eq_iff_view_eq`, `lemma_single_byte_str`, `lemma_encode_utf8_contains_ascii`, `lemma_ascii_char_boundary_after`) built on `vstd::utf8` lemmas. |\r\n| `isa_start` / `first_end` (private `spec fn`) | Uses `Seq::is_prefix_of` to model the optional `\"rv32\"` or `\"rv64\"` prefix skip. Models the end of the first `_`-delimited segment (single-letter extensions). |\r\n| `name_at` / `has_name` (private `spec fn`) | Specifies an occurrence of byte sequence `name` within `b[lo..hi)` bounded by `delim` (or range boundaries), or at any position when `delim` is `None`. |\r\n| `recognized` (private `spec fn`) | Distinguishes the two device-tree formats: `riscv,isa` (reusing `trim_trailing_nul_len`, matching single-byte names in `[isa_start, first_end)` or `_`-delimited names after `first_end`) vs. `riscv,isa-extensions` (NUL-delimited names across the full byte slice). |\r\n| `bits_for` / `table_bits` (private `spec fn`) | Canonical `Seq::fold_left` bitwise union of `e.flag.bits()` over all entries in `extension_table()` matching `recognized`. |\r\n| `extension_table()` (private opaque `spec fn`) | Macro-generated `Seq<ExtensionData>` matching `EXTENSION_TABLE`, paired with `lemma_extension_table_wf` (proving all 82 names are non-empty, `<= usize::MAX`, free of `0u8`/`b'_'`, and pairwise distinct). |\r\n\r\nAll parser specification helpers remain private to `ostd::arch::riscv::cpu::extension`. `IsaExtensions` uses the existing verified `bitflags` crate (`empty`, `union`, `bits`, `from_bits_retain`) without modifying `verified_libs/bitflags`.\r\n\r\nEach extension lookup records its result in a ghost variable and invokes its step lemma after the branches rejoin. The step lemmas use the fixed extension table directly, and the single-character step reuses vstd’s `lemma_seq_contains_after_push`. A shared proof connects `Seq::is_prefix_of` to the slice comparison used by the executable prefix checks.\r\n\r\n## Verified Scope\r\n\r\n| Function / Entry | Module | Contract / Scope |\r\n| --- | --- | --- |\r\n| `parse_isa_string` | `ostd::arch::riscv::cpu::extension` | `requires valid_utf8(isa.value@)` and `returns IsaExtensions::from_bits_retain(table_bits(isa.value@, true))`, preserving the original `isa.as_str().unwrap()`. (`no_unwind` is blocked by upstream callees lacking `no_unwind`: `<[T]>::starts_with`, `<[T]>::iter`, `vstd::array::array_as_slice`, `str::split_at`, `ForLoopGhostIterator::next`, `Iterator::find`, `Option::unwrap`, and `bitflags` methods.) |\r\n| `parse_isa_extensions_list` | `ostd::arch::riscv::cpu::extension` | Accepts arbitrary byte slices and specifies `returns IsaExtensions::from_bits_retain(table_bits(isa_extensions.value@, false))`. (`no_unwind` is similarly blocked by `Index::index`, `<[T]>::iter`, `Iterator::find`, and `bitflags` methods.) |\r\n| `EXTENSION_TABLE` | `ostd::arch::riscv::cpu::extension` | Preserves the original slice type `exec const EXTENSION_TABLE: &[ExtensionData]` with `ensures EXTENSION_TABLE@ == extension_table()`. |\r\n| `init` / `has_extensions` / `GLOBAL_ISA_EXTENSIONS` | `ostd::arch::riscv::cpu::extension` | **Unverified** — kept commented out (deferred until `DEVICE_TREE` and `spin::Once` integration). |\r\n\r\n## Executable Code Changes & Justifications\r\n\r\nThe `Origin Rust:` blocks document the executable changes and retain the original parser code.\r\n\r\n- **Synced with latest Asterinas (`706ea31bb`)**: Updated `ostd/src/arch/riscv/cpu/extension.rs` (commented `init()`, `use bitflags::bitflags;`, `Origin Rust:` blocks; omitting `#[derive(Clone, Copy, Debug)]` in `bitflags!` because `verified_libs/bitflags` already implements those traits directly), confirmed `ostd/src/arch/riscv/cpu/mod.rs` and all 82 extension entries / 6 `#[ktest]` cases match, and updated `ostd/src/arch/riscv/mod.rs` to `pub mod cpu;`.\r\n- **Enable `arch::riscv::cpu::extension` in place**: Splits the commented block in `ostd/src/arch/riscv/mod.rs` to enable `pub mod cpu;` (leaving `boot`, `device`, and `iommu` commented out), and comments out `pub mod context;` and `pub mod local;` in `ostd/src/arch/riscv/cpu/mod.rs` so only the already-uncommented `pub mod extension;` is verified.\r\n- **Verified `bitflags` `union` (`extensions = extensions.union(ext_data.flag)`)**: Replaces `|=` with `.union(...)` because `BitOrAssign` contracts for `bitflags` are split out into a separate follow-up PR; runtime bit semantics are identical.\r\n- **`str::starts_with` / `str::split('_')` in `parse_isa_string`**: Replaced with `isa_str.as_bytes().starts_with(b\"rv32\") || isa_str.as_bytes().starts_with(b\"rv64\")`, bounded `b'_'` scans with chained `str::split_at`, and `e.name.chars().next() == Some(ch)` (for latest Asterinas's `e.name.starts_with(ch)`), while preserving the original `isa.as_str().unwrap()`, `ext_start >= isa_str.len()` early return, `for ch in first_part.chars()`, and both direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(...)` lookups without extra executable lookup temporaries.\r\n  - *Why not specify the original callees directly*: `str::starts_with` (both `&str` and `char` patterns) and `str::split` are generic over the unstable `core::str::pattern::Pattern` trait; `str` range indexing (`&isa_str[a..b]`) lacks an `assume_specification` for `<str as Index<I>>::index` in vendored `vstd` (and `SliceIndex::index` requires unstable `slice_index_methods`), whereas `str::split_at` is stable, O(1), and fully specified. Since `\"rv32\"`, `\"rv64\"`, and `b'_'` are ASCII, byte-level prefix checks and `b'_'` splits coincide identically with UTF-8 char boundaries and `str::split('_')`, and `e.name.chars().next() == Some(ch)` is equivalent to `e.name.starts_with(ch)`.\r\n- **`slice::split(|&b| b == 0)` and let-chain in `parse_isa_extensions_list`**: Replaced `slice::split` with a bounded `0u8` scan and split latest Asterinas's `if let Ok(ext_name) = ... && let Some(ext_data) = ...` chain into nested `if let` (to attach per-branch proof steps for UTF-8 error skipping vs. table lookup) while keeping `if !str.is_empty()`, `core::str::from_utf8(str)`, and the direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(|e| e.name == ext_name)` lookup intact without extra executable lookup temporaries.\r\n  - *Why not specify `slice::split` directly*: `<[T]>::split` and `core::slice::Split` are not specified in vendored `vstd`; adding a complete lazy `FnMut` iterator adapter contract in `vstd_extra` is deferred to a follow-up. The bounded scan visits the exact same NUL-delimited sub-slices in order.\r\n- **Centralized `fdt` external spec (`vstd_extra::external::fdt`)**: Placed `ExNodeProperty`, `trim_trailing_nul_len`, `lemma_trim_trailing_nul_len`, and `assume_specification[NodeProperty::as_str]` in `verified_libs/vstd_extra/src/external/fdt.rs` with `fdt = \"=0.1.5\"` in `verified_libs/vstd_extra/Cargo.toml` (matching `ostd`'s existing lockfile version with zero transitive dependencies, and pinned with `=` like `acpi = \"=5.2.0\"` so patch updates cannot silently invalidate the audited boundary).\r\n- **Prover isolation for `Segment::next` (`ostd/src/mm/frame/segment.rs`)**: Adds `#[verifier::spinoff_prover]` on `Segment::next` to prevent an rlimit regression caused by SMT declaration-order changes when `arch::riscv::cpu::extension` is enabled.\r\n\r\n## Trusted Boundaries & Deferred Scope\r\n\r\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `admit()`, `assume()`, `#[verifier::external_body]`, or `#[verifier::rlimit]`. The only new trusted boundary is `verified_libs/vstd_extra/src/external/fdt.rs` (`ExNodeProperty` and `assume_specification[NodeProperty::as_str]`), audited directly against `fdt 0.1.5` (`src/node.rs:495-497`).\r\n- **Bitflags improvements split out**: Unrelated `verified_libs/bitflags/src/lib.rs` contract additions (`from_name`, `*AssignSpecImpl`, open `known_bits`/`unknown_bits`, etc.) from the earlier draft have been removed from this PR and separated into an independent follow-up branch/PR (`prove: complete verified bitflags contracts`).\r\n- **Deferred / out of scope**:\r\n  - `init()`, `has_extensions()`, and `GLOBAL_ISA_EXTENSIONS` remain commented out pending `DEVICE_TREE` and `spin::Once` verification on RISC-V.\r\n  - `ostd::arch::riscv::cpu::{context, local}` and `ostd::arch::riscv::{boot, device, iommu}` remain disabled.",
       "url": "https://github.com/asterinas/vostd/pull/940",
-      "updatedAt": "2026-11-28T08:50:00Z",
+      "updatedAt": "2026-11-29T12:02:13Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1181,14 +1181,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Dyn typing patches",
       "body": "This patch introduces a series of patches to Verus that enable dynamic typing. I have also extended `dv` to enable automatic patch application. Patches are numbered and intended to apply in order. The reason that I use multiple small patches instead of one big one is to streamline the process of upstreaming their contents. The patches are as follows:\n\n1. `0001-verus-dyn-supertrait-impls.patch` amends Verus' trait conflict checking to allow `dyn T` when `T` has a supertrait.\n2. `0002-verus-dyn-imported-traits.patch` fixes a bug in Verus' dyn-compatibility check, in which it would reject supertraits defined outside of the current crate, due to not importing the full context.\n3. `0003-verus-dyn-reject-diagnostics.patch` splits the error message for unsupported `dyn` types to clarify which features are lacking for a given case.\n4. `0004-verus-type-identity.patch` gives Verus a new `TypeTag` primitive and emits z3 axioms constructing the tags of each given type and asserting that upcasting an object to a `dyn` type preserves its tag.\n5. `0005-verus-any-surface.patch` declares `core::any::Any` so that `dyn Any` is a legal type, and specifies `Any::is` and `Any::dyn_value`, using `TypeTag`s as the representation for `Any`'s `TypeId` type.\n\nAn additional optional patch, `verus-dyn-spec-fn-generic.patch`, extends the range of a trait's spec functions so that if `foo = bar.to_dyn::<T>()`, spec-level facts about `bar` also apply to `foo`. Currently my verification does not depend on this, so I removed it from the critical path.\n\nOnce this PR is merged and stable, I will have a follow-up that is the actual proof work built on it.",
       "url": "https://github.com/asterinas/vostd/pull/968",
-      "updatedAt": "2026-11-28T08:02:49Z",
+      "updatedAt": "2026-11-29T18:10:41Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1410,39 +1410,60 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 999,
-      "title": "prove: specify bzImage boot-params record layouts",
-      "url": "https://github.com/asterinas/vostd/pull/999",
-      "head": "486686e40a2791f9856e67a96f6a3373dc2a7efe",
-      "updatedAt": "2026-11-29T00:26:54Z"
+      "n": 1006,
+      "title": "chore: clean up warnings",
+      "url": "https://github.com/asterinas/vostd/pull/1006",
+      "head": "2163c94c8ea752edc80b7f0e05c288ba8ca6ca22",
+      "updatedAt": "2026-11-29T16:44:48Z"
+    },
+    {
+      "n": 1005,
+      "title": "prove: verify kernel page-table item encoding",
+      "url": "https://github.com/asterinas/vostd/pull/1005",
+      "head": "acc8c7e591e0cf04382f967edcd3e5c3bf563c16",
+      "updatedAt": "2026-11-29T11:28:13Z"
+    },
+    {
+      "n": 1004,
+      "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
+      "url": "https://github.com/asterinas/vostd/pull/1004",
+      "head": "eca95daca9c4f67417367c1cf91c37a0a53921f7",
+      "updatedAt": "2026-11-29T09:30:45Z"
+    },
+    {
+      "n": 1002,
+      "title": "prove: verify LoongArch EIOINTC interrupt controller",
+      "url": "https://github.com/asterinas/vostd/pull/1002",
+      "head": "cace9fe75568f47591787ca5696eddc469d32fdf",
+      "updatedAt": "2026-11-29T09:04:51Z"
     },
     {
       "n": 997,
       "title": "prove: specify x86 bzImage EFI-to-E820 memory type mapping",
       "url": "https://github.com/asterinas/vostd/pull/997",
-      "head": "27cc2b963bcaeabba7e2f73790fed6a1d74409ff",
-      "updatedAt": "2026-11-29T00:28:26Z"
+      "head": "ca9914ed9d110228f2208548c43561843cbff1c3",
+      "updatedAt": "2026-11-29T15:26:04Z"
     },
     {
       "n": 995,
       "title": "prove: verify x86 TDX trap-frame register accessors",
       "url": "https://github.com/asterinas/vostd/pull/995",
-      "head": "b57a68267e32a0d3c613f48df1bfe7fc002a64cb",
-      "updatedAt": "2026-11-28T10:14:49Z"
+      "head": "67c8d6cced0a9e500d2ff61336cbc6f7617a3ab6",
+      "updatedAt": "2026-11-29T13:39:36Z"
     },
     {
       "n": 994,
       "title": "prove: verify bzImage EFI command-line loading and page allocation",
       "url": "https://github.com/asterinas/vostd/pull/994",
       "head": "5fe93c6853927eed72e46b2f6883fd6f740a2617",
-      "updatedAt": "2026-11-28T09:04:09Z"
+      "updatedAt": "2026-11-29T19:51:06Z"
     },
     {
       "n": 991,
       "title": "prove: verify x86 trap and syscall frame layouts",
       "url": "https://github.com/asterinas/vostd/pull/991",
-      "head": "480da7c917b4e86607d6f3b61f885768fd642cf9",
-      "updatedAt": "2026-11-28T13:03:40Z"
+      "head": "7ced6920a164a3696ba312ae1fdb1a67c722d8e7",
+      "updatedAt": "2026-11-29T11:31:38Z"
     },
     {
       "n": 989,
