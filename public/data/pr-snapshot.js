@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T20:39:13.489Z",
+  "generatedAt": "2026-11-30T08:36:11.039Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -144,7 +144,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "UNSTABLE",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -295,11 +295,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 883,
       "kind": "open",
       "draft": false,
-      "head": "0e51dc9739544aae8fb75467e460c9ea26c335e6",
+      "head": "55f74185a17e80bc5909ec1e4512822ede10d509",
       "title": "fix: prove `DmaStreamSlice::sync` and `daddr`",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/883",
-      "updatedAt": "2026-11-27T09:23:48Z",
+      "updatedAt": "2026-11-30T08:21:29Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -925,19 +925,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "8c3ad32ebf471c9e8813e020bd79c3c801e6c3bd",
+      "head": "9240075b6463bd565a87666ef779cce5d56e3fb3",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-11-28T14:52:18Z",
+      "updatedAt": "2026-11-30T03:24:57Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
-      "ciState": "SUCCESS",
+      "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "UNKNOWN",
-      "ci": "成功"
+      "gate": "DIRTY",
+      "ci": "失败"
     },
     {
       "n": 951,
@@ -1181,14 +1181,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Dyn typing patches",
       "body": "This patch introduces a series of patches to Verus that enable dynamic typing. I have also extended `dv` to enable automatic patch application. Patches are numbered and intended to apply in order. The reason that I use multiple small patches instead of one big one is to streamline the process of upstreaming their contents. The patches are as follows:\n\n1. `0001-verus-dyn-supertrait-impls.patch` amends Verus' trait conflict checking to allow `dyn T` when `T` has a supertrait.\n2. `0002-verus-dyn-imported-traits.patch` fixes a bug in Verus' dyn-compatibility check, in which it would reject supertraits defined outside of the current crate, due to not importing the full context.\n3. `0003-verus-dyn-reject-diagnostics.patch` splits the error message for unsupported `dyn` types to clarify which features are lacking for a given case.\n4. `0004-verus-type-identity.patch` gives Verus a new `TypeTag` primitive and emits z3 axioms constructing the tags of each given type and asserting that upcasting an object to a `dyn` type preserves its tag.\n5. `0005-verus-any-surface.patch` declares `core::any::Any` so that `dyn Any` is a legal type, and specifies `Any::is` and `Any::dyn_value`, using `TypeTag`s as the representation for `Any`'s `TypeId` type.\n\nAn additional optional patch, `verus-dyn-spec-fn-generic.patch`, extends the range of a trait's spec functions so that if `foo = bar.to_dyn::<T>()`, spec-level facts about `bar` also apply to `foo`. Currently my verification does not depend on this, so I removed it from the critical path.\n\nOnce this PR is merged and stable, I will have a follow-up that is the actual proof work built on it.",
       "url": "https://github.com/asterinas/vostd/pull/968",
-      "updatedAt": "2026-11-29T18:10:41Z",
+      "updatedAt": "2026-11-30T07:30:05Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1267,18 +1267,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 977,
       "kind": "open",
       "draft": false,
-      "head": "5add785e9cd2622bfd180719c67122fa6f8a9ea0",
+      "head": "b8abc6785b82ee7748eeb8d1f5f9b2aefa2c2b33",
       "title": "prove: verify x86 TLB flush and page table activation functions",
       "body": "## Summary\n\nRestore and adapt four x86-64 memory management functions in `ostd/src/arch/x86/mm/mod.rs` to the per-CPU TLB model introduced in #935 (`TlbModel`, `CpuTlbState`, and `FlushSet`):\n\n- `tlb_flush_addr`\n- `tlb_flush_addr_range`\n- `tlb_flush_all_excluding_global`\n- `activate_page_table`\n\nThe verification covers address validity, page alignment, CR3 flag validity, loop termination, panic freedom, and `TlbModel` state transitions under the specified preconditions:\n\n- **`ostd/specs/mm/tlb.rs`**: Add `FlushSet::{addr, range, invalidates}`, `CpuTlbState::{apply_flush, activate}` with `lemma_apply_flush_empty` / `lemma_apply_flush_join`, and `TlbModel::cpu_updated`, keeping `TlbModel`'s internal state private.\n- **`ostd/src/mm/tlb.rs`**: Reuse `FlushSet::addr` and `FlushSet::range` in `TlbFlushOp::view`.\n- **`ostd/src/arch/x86/mm/mod.rs`**:\n  - `tlb_flush_addr` verifies canonical address validation (`VirtAddr::new`) and applies `FlushSet::addr(vaddr)` to the target CPU.\n  - `tlb_flush_addr_range` verifies the `Range::step_by(PAGE_SIZE)` loop against `FlushSet::range(*range)` via `tlb_flush_addr`.\n  - `tlb_flush_all_excluding_global` applies `FlushSet::all_user()` (under `CR4.PCIDE == 0`).\n  - `activate_page_table` verifies physical address validity, alignment (`PhysFrame::from_start_address(...).unwrap()`), and `CachePolicy` / CR3 flag dispatch, and applies `activate(root_paddr).apply_flush(FlushSet::all_user())` (under `CR4.PCIDE == 0`).\n\n## Executable Code Changes\n\nThe upstream Asterinas bodies (including the `step_by` loop) are restored. In `ostd/src/arch/x86/mm/mod.rs`, the two raw hardware-instruction calls inside verified functions are factored into private one-line `#[inline(always)]` wrappers:\n\n- `tlb_flush_virt_addr(addr)` wrapping `tlb::flush(addr)` (called by `tlb_flush_addr`).\n- `write_cr3(frame, flags)` wrapping `unsafe { Cr3::write(frame, flags) }` (called by `activate_page_table`).\n\n**Justification**: Verus `assume_specification` on external `x86_64` functions cannot accept extra `Tracked<&mut TlbModel>` / `Ghost<CpuIdx>` parameters, and `TlbModel` intentionally keeps its state private so proofs cannot forge it or drop stale entries (#935). Isolating only the hardware instruction calls preserves identical runtime behavior while keeping all surrounding Rust checks and `tlb_flush_addr_range` verified.\n\n## Trusted Boundaries\n\n- **`ostd/src/arch/x86/mm/mod.rs`**: Three minimal `#[verifier::external_body]` hardware primitives (`tlb_flush_virt_addr`, `tlb_flush_all_excluding_global`, and `write_cr3`) bridge `invlpg`, CR3 reload, and CR3 write to `TlbModel` (assuming `CR4.PCIDE == 0`).\n- **`verified_libs/vstd_extra/src/external/x86.rs`**: Audited specifications for `x86_64` 0.15.5 `VirtAddr`, `PhysAddr`, `PageSize`/`Size4KiB`/`PhysFrame`, and `Cr3Flags` (assuming `memory_encryption` is disabled).\n- **`verified_libs/vstd_extra/src/external/iter.rs`**: `StepBy` and `Iterator::step_by`, including an iterator-model axiom for `Range<usize>`, pending upstream `vstd` support.\n\nNo `admit()` or `assume()` is introduced.\n\n## Out of Scope\n\n- `tlb_flush_all_including_global`, `current_page_table_paddr`, and `Debug` for `PageTableEntry`.\n- Restoring cross-module callers (e.g. `TlbFlushOp::perform_on_current`, `OpsStack::flush_all`, `PageTableNode::activate`) and adapting RISC-V / LoongArch arch flush functions.\n",
       "url": "https://github.com/asterinas/vostd/pull/977",
-      "updatedAt": "2026-11-28T18:16:35Z",
+      "updatedAt": "2026-11-30T03:17:38Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1410,18 +1410,25 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 1006,
-      "title": "chore: clean up warnings",
-      "url": "https://github.com/asterinas/vostd/pull/1006",
-      "head": "2163c94c8ea752edc80b7f0e05c288ba8ca6ca22",
-      "updatedAt": "2026-11-29T16:44:48Z"
+      "n": 1014,
+      "title": "[WIP]prove: verify CpuSet membership and iteration tests",
+      "url": "https://github.com/asterinas/vostd/pull/1014",
+      "head": "42353301123ef8afa300c43c2ca4174242364b92",
+      "updatedAt": "2026-11-30T08:12:50Z"
     },
     {
-      "n": 1005,
-      "title": "prove: verify kernel page-table item encoding",
-      "url": "https://github.com/asterinas/vostd/pull/1005",
-      "head": "acc8c7e591e0cf04382f967edcd3e5c3bf563c16",
-      "updatedAt": "2026-11-29T11:28:13Z"
+      "n": 1010,
+      "title": "prove: verify LoongArch UART serial driver",
+      "url": "https://github.com/asterinas/vostd/pull/1010",
+      "head": "ac04199e52267084a096c48c9ae6edfcf49587a8",
+      "updatedAt": "2026-11-30T03:29:00Z"
+    },
+    {
+      "n": 1009,
+      "title": "prove: verify LoongArch PCI ECAM access and MMIO allocator",
+      "url": "https://github.com/asterinas/vostd/pull/1009",
+      "head": "654dddbe57efb48a25b7a660219e760c55dca6c7",
+      "updatedAt": "2026-11-30T03:23:32Z"
     },
     {
       "n": 1004,
@@ -1438,13 +1445,6 @@ window.PLAN_PR_SNAPSHOT = {
       "updatedAt": "2026-11-29T09:04:51Z"
     },
     {
-      "n": 997,
-      "title": "prove: specify x86 bzImage EFI-to-E820 memory type mapping",
-      "url": "https://github.com/asterinas/vostd/pull/997",
-      "head": "ca9914ed9d110228f2208548c43561843cbff1c3",
-      "updatedAt": "2026-11-29T15:26:04Z"
-    },
-    {
       "n": 995,
       "title": "prove: verify x86 TDX trap-frame register accessors",
       "url": "https://github.com/asterinas/vostd/pull/995",
@@ -1455,15 +1455,15 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 994,
       "title": "prove: verify bzImage EFI command-line loading and page allocation",
       "url": "https://github.com/asterinas/vostd/pull/994",
-      "head": "5fe93c6853927eed72e46b2f6883fd6f740a2617",
-      "updatedAt": "2026-11-29T19:51:06Z"
+      "head": "4f556548d91e29ad34aa458c6dd474c4fa5be731",
+      "updatedAt": "2026-11-30T01:23:05Z"
     },
     {
       "n": 991,
       "title": "prove: verify x86 trap and syscall frame layouts",
       "url": "https://github.com/asterinas/vostd/pull/991",
-      "head": "7ced6920a164a3696ba312ae1fdb1a67c722d8e7",
-      "updatedAt": "2026-11-29T11:31:38Z"
+      "head": "ed812c37cd9c2eb627071c8fa620178857269209",
+      "updatedAt": "2026-11-30T06:13:38Z"
     },
     {
       "n": 989,
@@ -1483,8 +1483,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 965,
       "title": "Refine review skill structural checks and evidence handling",
       "url": "https://github.com/asterinas/vostd/pull/965",
-      "head": "c27de25e67d72618c1947578e0060524a43c5e85",
-      "updatedAt": "2026-11-28T07:37:33Z"
+      "head": "f097317aa59e3c42686f8f2aeeca379f8123a9b0",
+      "updatedAt": "2026-11-30T02:46:29Z"
     }
   ]
 };
