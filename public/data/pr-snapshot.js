@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T02:51:23.124Z",
+  "generatedAt": "2026-12-03T07:39:26.451Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -36,7 +36,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -144,7 +144,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "失败"
     },
     {
@@ -295,19 +295,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 883,
       "kind": "open",
       "draft": false,
-      "head": "bb019755ef695dfd7fa585f7e73828a8f87fb914",
+      "head": "b94d7fc14923fae2dd49a416cbe94a74052cc830",
       "title": "fix: prove `DmaStreamSlice::sync` and `daddr`",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/883",
-      "updatedAt": "2026-12-01T08:08:44Z",
+      "updatedAt": "2026-12-03T05:35:16Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
-      "ciState": "FAILURE",
+      "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
-      "ci": "失败"
+      "gate": "BLOCKED",
+      "ci": "成功"
     },
     {
       "n": 886,
@@ -925,11 +925,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "b9953ed191571b828ad8b227aa460a28ec5ea394",
+      "head": "c95592efead9fcb121a5e4232970576484f83757",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-01T11:47:04Z",
+      "updatedAt": "2026-12-02T10:58:09Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1188,7 +1188,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1206,7 +1206,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1350,7 +1350,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1410,18 +1410,39 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 1022,
-      "title": "skills: batch large review inputs and split long personas by rule group",
-      "url": "https://github.com/asterinas/vostd/pull/1022",
-      "head": "64029d16730671899e6b82331f9e49ce0b02cf22",
-      "updatedAt": "2026-12-01T14:50:02Z"
+      "n": 1027,
+      "title": "prove: verify id-alloc bitmap exhaustion",
+      "url": "https://github.com/asterinas/vostd/pull/1027",
+      "head": "b06eb62b2698a8667cb03c3199aa8253787105b4",
+      "updatedAt": "2026-12-02T11:06:51Z"
+    },
+    {
+      "n": 1026,
+      "title": "prove: verify FIFO scheduler runqueue and LocalRunQueue contracts",
+      "url": "https://github.com/asterinas/vostd/pull/1026",
+      "head": "3538d319ddfca565e506e66fcbd85acde89d6b15",
+      "updatedAt": "2026-12-02T08:23:35Z"
+    },
+    {
+      "n": 1025,
+      "title": "prove: verify memory-region normalization ktests",
+      "url": "https://github.com/asterinas/vostd/pull/1025",
+      "head": "d27c4d903dbac1e9ba798a286a380e13493ce8a1",
+      "updatedAt": "2026-12-02T08:23:01Z"
+    },
+    {
+      "n": 1024,
+      "title": "sync arch with upstream Asterinas",
+      "url": "https://github.com/asterinas/vostd/pull/1024",
+      "head": "a4e5e3ef378459a5317e37d80a771d1fe320670f",
+      "updatedAt": "2026-12-03T06:54:03Z"
     },
     {
       "n": 1019,
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
-      "head": "2ef5ad909b01f7a0f71e53a224fbc04295d1396b",
-      "updatedAt": "2026-12-02T02:02:56Z"
+      "head": "9fefc7555e4792574915c2e24aeb4a85675c6af0",
+      "updatedAt": "2026-12-03T07:37:04Z"
     },
     {
       "n": 1018,
@@ -1429,13 +1450,6 @@ window.PLAN_PR_SNAPSHOT = {
       "url": "https://github.com/asterinas/vostd/pull/1018",
       "head": "eb355b3cb4b392c591324ab8395518950ea1dea2",
       "updatedAt": "2026-12-01T03:16:00Z"
-    },
-    {
-      "n": 1014,
-      "title": "[WIP]prove: verify CpuSet membership and iteration tests",
-      "url": "https://github.com/asterinas/vostd/pull/1014",
-      "head": "42353301123ef8afa300c43c2ca4174242364b92",
-      "updatedAt": "2026-12-01T09:41:40Z"
     },
     {
       "n": 1010,
@@ -1455,8 +1469,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "09d6ce095caeb883a0378997b15092c0b5808c66",
-      "updatedAt": "2026-12-01T12:19:28Z"
+      "head": "e4f2c32a845949a5aca793d3070ffbf72fe332e2",
+      "updatedAt": "2026-12-02T14:16:59Z"
     },
     {
       "n": 1002,
@@ -1476,15 +1490,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 994,
       "title": "prove: verify bzImage EFI command-line loading and page allocation",
       "url": "https://github.com/asterinas/vostd/pull/994",
-      "head": "5800a8ba22d8ed921d1d5bcc8f4efe868d08c2bc",
-      "updatedAt": "2026-12-01T08:58:18Z"
-    },
-    {
-      "n": 991,
-      "title": "prove: verify x86 trap and syscall frame layouts",
-      "url": "https://github.com/asterinas/vostd/pull/991",
-      "head": "fb8c98e750cb326fb1de63e43786c6ea0e7eb26a",
-      "updatedAt": "2026-11-30T13:39:06Z"
+      "head": "08df5d67e778a443a54ad34144d745a413be15b7",
+      "updatedAt": "2026-12-03T05:05:37Z"
     },
     {
       "n": 989,
@@ -1499,13 +1506,6 @@ window.PLAN_PR_SNAPSHOT = {
       "url": "https://github.com/asterinas/vostd/pull/986",
       "head": "1c6db872e42d8cf6308372956421a8be3b691a86",
       "updatedAt": "2026-11-30T13:40:13Z"
-    },
-    {
-      "n": 965,
-      "title": "Refine review skill structural checks and evidence handling",
-      "url": "https://github.com/asterinas/vostd/pull/965",
-      "head": "f097317aa59e3c42686f8f2aeeca379f8123a9b0",
-      "updatedAt": "2026-12-01T09:05:17Z"
     }
   ]
 };
