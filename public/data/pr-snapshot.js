@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T08:01:15.658Z",
+  "generatedAt": "2026-12-04T20:57:02.652Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -306,7 +306,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -925,18 +925,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "c95592efead9fcb121a5e4232970576484f83757",
+      "head": "6b88cee8aa765c70fed6f292d62fe3b731942e83",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-02T10:58:09Z",
+      "updatedAt": "2026-12-04T09:26:42Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1413,8 +1413,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1032,
       "title": "prove: log",
       "url": "https://github.com/asterinas/vostd/pull/1032",
-      "head": "4ecbada28a70df509995483d12adeaadcff6d610",
-      "updatedAt": "2026-12-04T07:20:52Z"
+      "head": "f2349975fa1c5bce937321be0ff7c52a7b4fd429",
+      "updatedAt": "2026-12-04T11:29:19Z"
     },
     {
       "n": 1027,
@@ -1438,25 +1438,11 @@ window.PLAN_PR_SNAPSHOT = {
       "updatedAt": "2026-12-02T08:23:01Z"
     },
     {
-      "n": 1024,
-      "title": "sync arch with upstream Asterinas",
-      "url": "https://github.com/asterinas/vostd/pull/1024",
-      "head": "7ac19fde59b44e62fb71c646aa0f295ce12fcd91",
-      "updatedAt": "2026-12-04T07:51:17Z"
-    },
-    {
       "n": 1019,
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
-      "head": "9f5c475486458d47eb25d954dc4e80208911f347",
-      "updatedAt": "2026-12-04T05:38:22Z"
-    },
-    {
-      "n": 1018,
-      "title": "update: timer",
-      "url": "https://github.com/asterinas/vostd/pull/1018",
-      "head": "eb355b3cb4b392c591324ab8395518950ea1dea2",
-      "updatedAt": "2026-12-01T03:16:00Z"
+      "head": "04f1837bf9ad7139a7dd5547204839de985495ba",
+      "updatedAt": "2026-12-04T18:48:59Z"
     },
     {
       "n": 1010,
