@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T20:57:02.652Z",
+  "generatedAt": "2026-12-05T07:57:24.187Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -306,7 +306,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1414,14 +1414,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: log",
       "url": "https://github.com/asterinas/vostd/pull/1032",
       "head": "f2349975fa1c5bce937321be0ff7c52a7b4fd429",
-      "updatedAt": "2026-12-04T11:29:19Z"
+      "updatedAt": "2026-12-05T04:49:14Z"
     },
     {
       "n": 1027,
       "title": "prove: verify id-alloc bitmap exhaustion",
       "url": "https://github.com/asterinas/vostd/pull/1027",
       "head": "b06eb62b2698a8667cb03c3199aa8253787105b4",
-      "updatedAt": "2026-12-02T11:06:51Z"
+      "updatedAt": "2026-12-05T03:19:14Z"
     },
     {
       "n": 1026,
@@ -1452,18 +1452,11 @@ window.PLAN_PR_SNAPSHOT = {
       "updatedAt": "2026-11-30T03:29:00Z"
     },
     {
-      "n": 1009,
-      "title": "prove: verify LoongArch PCI ECAM access and MMIO allocator",
-      "url": "https://github.com/asterinas/vostd/pull/1009",
-      "head": "654dddbe57efb48a25b7a660219e760c55dca6c7",
-      "updatedAt": "2026-11-30T03:23:32Z"
-    },
-    {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "e4f2c32a845949a5aca793d3070ffbf72fe332e2",
-      "updatedAt": "2026-12-02T14:16:59Z"
+      "head": "ca8b13c8394b937bfa6d7f38529a473510da8779",
+      "updatedAt": "2026-12-05T04:49:59Z"
     },
     {
       "n": 1002,
