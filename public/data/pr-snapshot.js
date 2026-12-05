@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T07:57:24.187Z",
+  "generatedAt": "2026-12-05T20:38:26.660Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -342,7 +342,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1206,7 +1206,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1413,8 +1413,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1032,
       "title": "prove: log",
       "url": "https://github.com/asterinas/vostd/pull/1032",
-      "head": "f2349975fa1c5bce937321be0ff7c52a7b4fd429",
-      "updatedAt": "2026-12-05T04:49:14Z"
+      "head": "47d4bb6ca1ce583fc660e4daeff146105340dd77",
+      "updatedAt": "2026-12-05T09:13:24Z"
     },
     {
       "n": 1027,
@@ -1455,8 +1455,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "ca8b13c8394b937bfa6d7f38529a473510da8779",
-      "updatedAt": "2026-12-05T04:49:59Z"
+      "head": "4ba022ea9b910573e2485b4a65bfc4078912aa86",
+      "updatedAt": "2026-12-05T09:11:07Z"
     },
     {
       "n": 1002,
