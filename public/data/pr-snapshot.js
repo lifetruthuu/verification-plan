@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T07:44:10.900Z",
+  "generatedAt": "2026-12-06T20:38:57.941Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
