@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:26:18.246Z",
+  "generatedAt": "2026-12-08T02:13:08.542Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -36,7 +36,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -54,7 +54,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -72,7 +72,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -90,7 +90,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -108,7 +108,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -144,7 +144,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -234,7 +234,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -252,7 +252,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -331,11 +331,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 887,
       "kind": "open",
       "draft": false,
-      "head": "5f71ed268fa06f4ca8511dd8769496ad6d254b62",
+      "head": "fe7c9ff0587509fc7e49cbe6c7f1078bafcae21b",
       "title": "prove x86 context data exceptions",
       "body": "## Summary\r\n\r\nEnable the x86 user-context data path and verify that register, pointer, TLS, and exception updates change only the requested field.\r\n\r\n- `UserContext` getters and setters, `take_exception`, and the `UserContextApi` instruction-pointer, stack-pointer, and trap-metadata operations preserve every other saved register, the trap number, the error code, and the pending exception.\r\n- `CpuException::type_` covers every variant. `is_cpu_exception` accepts vectors 0 through 31. `CpuExceptionType::is_fault_or_trap` classifies fault and trap variants.\r\n- `activate_tls_pointer` stays `external_body`: it is the FSBASE write, and this change supplies no hardware-state postcondition.\r\n- Exception construction, user-mode execution, FPU save/restore, trap dispatch, and `UserMode` stay out until their hardware and scheduling contracts exist.",
       "url": "https://github.com/asterinas/vostd/pull/887",
-      "updatedAt": "2026-12-07T07:29:59Z",
+      "updatedAt": "2026-12-07T15:13:54Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -378,7 +378,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -835,19 +835,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 940,
       "kind": "open",
       "draft": false,
-      "head": "50d3cb3b26d11c4d0f8343c4fc9ed19b3da54a3a",
+      "head": "7101d51a527c17a68a2055e6d75961c938b737a1",
       "title": "prove: verify RISC-V ISA extension parsers",
-      "body": "﻿## Summary\r\n\r\nVerify the RISC-V ISA extension parsers (`parse_isa_string` and `parse_isa_extensions_list`) and the `EXTENSION_TABLE` lookup table in `ostd::arch::riscv::cpu::extension`, backed by centralized `fdt::node::NodeProperty` external specifications in `vstd_extra::external::fdt`, reusable UTF-8 string lemmas in `vstd_extra::external::str`, and the existing verified `bitflags` crate.\r\n\r\n## Specification Models & Contracts\r\n\r\n| Item | What It Provides |\r\n| --- | --- |\r\n| `ExNodeProperty<'a>` / `trim_trailing_nul_len` / `lemma_trim_trailing_nul_len` / `NodeProperty::as_str` (`vstd_extra::external::fdt`) | Exposes `fdt::node::NodeProperty<'a>` (`name`, `value`), defines deterministic recursive `trim_trailing_nul_len(b: Seq<u8>) -> int` (with boundary lemma `lemma_trim_trailing_nul_len`), and specifies `NodeProperty::as_str` against `fdt 0.1.5`: returns `Some(s)` iff `valid_utf8(prop.value@)`, with `s.spec_bytes() == prop.value@[..trim_trailing_nul_len(prop.value@)]`; annotated with `opens_invariants none` and `no_unwind`. |\r\n| UTF-8 string lemmas (`vstd_extra::external::str`) | Reusable `pub proof fn`s (`lemma_str_bytes_eq_iff_view_eq`, `lemma_single_byte_str`, `lemma_encode_utf8_contains_ascii`, `lemma_ascii_char_boundary_after`) built on `vstd::utf8` lemmas. |\r\n| `isa_start` / `first_end` (private `spec fn`) | Uses `Seq::is_prefix_of` to model the optional `\"rv32\"` or `\"rv64\"` prefix skip. Models the end of the first `_`-delimited segment (single-letter extensions). |\r\n| `name_at` / `has_name` (private `spec fn`) | Specifies an occurrence of byte sequence `name` within `b[lo..hi)` bounded by `delim` (or range boundaries), or at any position when `delim` is `None`. |\r\n| `recognized` (private `spec fn`) | Distinguishes the two device-tree formats: `riscv,isa` (reusing `trim_trailing_nul_len`, matching single-byte names in `[isa_start, first_end)` or `_`-delimited names after `first_end`) vs. `riscv,isa-extensions` (NUL-delimited names across the full byte slice). |\r\n| `bits_for` / `table_bits` (private `spec fn`) | Canonical `Seq::fold_left` bitwise union of `e.flag.bits()` over all entries in `extension_table()` matching `recognized`. |\r\n| `extension_table()` (private opaque `spec fn`) | Macro-generated `Seq<ExtensionData>` matching `EXTENSION_TABLE`, paired with `lemma_extension_table_wf` (proving all 82 names are non-empty, `<= usize::MAX`, free of `0u8`/`b'_'`, and pairwise distinct). |\r\n\r\nAll parser specification helpers remain private to `ostd::arch::riscv::cpu::extension`. `IsaExtensions` uses the existing verified `bitflags` crate (`empty`, `union`, `bits`, `from_bits_retain`) without modifying `verified_libs/bitflags`.\r\n\r\nEach extension lookup records its result in a ghost variable and invokes its step lemma after the branches rejoin. The step lemmas use the fixed extension table directly, and the single-character step reuses vstd’s `lemma_seq_contains_after_push`. A shared proof connects `Seq::is_prefix_of` to the slice comparison used by the executable prefix checks.\r\n\r\n## Verified Scope\r\n\r\n| Function / Entry | Module | Contract / Scope |\r\n| --- | --- | --- |\r\n| `parse_isa_string` | `ostd::arch::riscv::cpu::extension` | `requires valid_utf8(isa.value@)` and `returns IsaExtensions::from_bits_retain(table_bits(isa.value@, true))`, preserving the original `isa.as_str().unwrap()`. (`no_unwind` is blocked by upstream callees lacking `no_unwind`: `<[T]>::starts_with`, `<[T]>::iter`, `vstd::array::array_as_slice`, `str::split_at`, `ForLoopGhostIterator::next`, `Iterator::find`, `Option::unwrap`, and `bitflags` methods.) |\r\n| `parse_isa_extensions_list` | `ostd::arch::riscv::cpu::extension` | Accepts arbitrary byte slices and specifies `returns IsaExtensions::from_bits_retain(table_bits(isa_extensions.value@, false))`. (`no_unwind` is similarly blocked by `Index::index`, `<[T]>::iter`, `Iterator::find`, and `bitflags` methods.) |\r\n| `EXTENSION_TABLE` | `ostd::arch::riscv::cpu::extension` | Preserves the original slice type `exec const EXTENSION_TABLE: &[ExtensionData]` with `ensures EXTENSION_TABLE@ == extension_table()`. |\r\n| `init` / `has_extensions` / `GLOBAL_ISA_EXTENSIONS` | `ostd::arch::riscv::cpu::extension` | **Unverified** — kept commented out (deferred until `DEVICE_TREE` and `spin::Once` integration). |\r\n\r\n## Executable Code Changes & Justifications\r\n\r\nThe `Origin Rust:` blocks document the executable changes and retain the original parser code.\r\n\r\n- **Synced with latest Asterinas (`706ea31bb`)**: Updated `ostd/src/arch/riscv/cpu/extension.rs` (commented `init()`, `use bitflags::bitflags;`, `#[derive(Clone, Copy, Debug)]` in `bitflags!` matching `#1016`, `Origin Rust:` blocks), confirmed `ostd/src/arch/riscv/cpu/mod.rs` and all 82 extension entries / 6 `#[ktest]` cases match, and updated `ostd/src/arch/riscv/mod.rs` to `pub mod cpu;`.\r\n- **Enable `arch::riscv::cpu::extension` in place**: Splits the commented block in `ostd/src/arch/riscv/mod.rs` to enable `pub mod cpu;` (leaving `boot`, `device`, and `iommu` commented out), and comments out `pub mod context;` and `pub mod local;` in `ostd/src/arch/riscv/cpu/mod.rs` so only the already-uncommented `pub mod extension;` is verified.\r\n- **Verified `bitflags` `union` (`extensions = extensions.union(ext_data.flag)`)**: Replaces `|=` with `.union(...)` because `BitOrAssign` contracts for `bitflags` are split out into a separate follow-up PR; runtime bit semantics are identical.\r\n- **`str::starts_with` / `str::split('_')` in `parse_isa_string`**: Replaced with `isa_str.as_bytes().starts_with(b\"rv32\") || isa_str.as_bytes().starts_with(b\"rv64\")`, bounded `b'_'` scans with chained `str::split_at`, and `e.name.chars().next() == Some(ch)` (for latest Asterinas's `e.name.starts_with(ch)`), while preserving the original `isa.as_str().unwrap()`, `ext_start >= isa_str.len()` early return, `for ch in first_part.chars()`, and both direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(...)` lookups without extra executable lookup temporaries.\r\n  - *Why not specify the original callees directly*: `str::starts_with` (both `&str` and `char` patterns) and `str::split` are generic over the unstable `core::str::pattern::Pattern` trait; `str` range indexing (`&isa_str[a..b]`) lacks an `assume_specification` for `<str as Index<I>>::index` in vendored `vstd` (and `SliceIndex::index` requires unstable `slice_index_methods`), whereas `str::split_at` is stable, O(1), and fully specified. Since `\"rv32\"`, `\"rv64\"`, and `b'_'` are ASCII, byte-level prefix checks and `b'_'` splits coincide identically with UTF-8 char boundaries and `str::split('_')`, and `e.name.chars().next() == Some(ch)` is equivalent to `e.name.starts_with(ch)`.\r\n- **`slice::split(|&b| b == 0)` and let-chain in `parse_isa_extensions_list`**: Replaced `slice::split` with a bounded `0u8` scan and split latest Asterinas's `if let Ok(ext_name) = ... && let Some(ext_data) = ...` chain into nested `if let` (to attach per-branch proof steps for UTF-8 error skipping vs. table lookup) while keeping `if !str.is_empty()`, `core::str::from_utf8(str)`, and the direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(|e| e.name == ext_name)` lookup intact without extra executable lookup temporaries.\r\n  - *Why not specify `slice::split` directly*: `<[T]>::split` and `core::slice::Split` are not specified in vendored `vstd`; adding a complete lazy `FnMut` iterator adapter contract in `vstd_extra` is deferred to a follow-up. The bounded scan visits the exact same NUL-delimited sub-slices in order.\r\n- **Centralized `fdt` external spec (`vstd_extra::external::fdt`)**: Placed `ExNodeProperty`, `trim_trailing_nul_len`, `lemma_trim_trailing_nul_len`, and `assume_specification[NodeProperty::as_str]` in `verified_libs/vstd_extra/src/external/fdt.rs` with `fdt.workspace = true` (`0.1.5`) in `verified_libs/vstd_extra/Cargo.toml` (matching `ostd`'s existing workspace/lockfile version with zero transitive dependencies).\r\n- **Prover isolation for `Segment::next` (`ostd/src/mm/frame/segment.rs`)**: Adds `#[verifier::spinoff_prover]` on `Segment::next` to prevent an rlimit regression caused by SMT declaration-order changes when `arch::riscv::cpu::extension` is enabled.\r\n\r\n## Trusted Boundaries & Deferred Scope\r\n\r\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `admit()`, `assume()`, `#[verifier::external_body]`, or `#[verifier::rlimit]`. The only new trusted boundary is `verified_libs/vstd_extra/src/external/fdt.rs` (`ExNodeProperty` and `assume_specification[NodeProperty::as_str]`), audited directly against `fdt 0.1.5` (`src/node.rs:495-497`).\r\n- **Bitflags improvements split out**: Unrelated `verified_libs/bitflags/src/lib.rs` contract additions (`from_name`, `*AssignSpecImpl`, open `known_bits`/`unknown_bits`, etc.) from the earlier draft have been removed from this PR and separated into an independent follow-up branch/PR (`prove: complete verified bitflags contracts`).\r\n- **Deferred / out of scope**:\r\n  - `init()`, `has_extensions()`, and `GLOBAL_ISA_EXTENSIONS` remain commented out pending `DEVICE_TREE` and `spin::Once` verification on RISC-V.\r\n  - `ostd::arch::riscv::cpu::{context, local}` and `ostd::arch::riscv::{boot, device, iommu}` remain disabled.\r\n",
+      "body": "## Summary\n\nVerify the RISC-V ISA extension parsers (`parse_isa_string` and `parse_isa_extensions_list`) and the `EXTENSION_TABLE` lookup table in `ostd::arch::riscv::cpu::extension`, backed by centralized `fdt::node::NodeProperty` external specifications in `vstd_extra::external::fdt`, reusable UTF-8 string lemmas in `vstd_extra::external::str`, and the existing verified `bitflags` crate.\n\n## Specification Models & Contracts\n\n| Item | What It Provides |\n| --- | --- |\n| `ExNodeProperty<'a>` / `trim_trailing_nul_len` / `lemma_trim_trailing_nul_len` / `NodeProperty::as_str` (`vstd_extra::external::fdt`) | Exposes `fdt::node::NodeProperty<'a>` (`name`, `value`), defines deterministic recursive `trim_trailing_nul_len(b: Seq<u8>) -> int` (with boundary lemma `lemma_trim_trailing_nul_len`), and specifies `NodeProperty::as_str` against `fdt 0.1.5`: returns `Some(s)` iff `valid_utf8(prop.value@)`, with `s.spec_bytes() == prop.value@[..trim_trailing_nul_len(prop.value@)]`; annotated with `opens_invariants none` and `no_unwind`. |\n| UTF-8 string lemmas (`vstd_extra::external::str`) | Reusable `pub proof fn`s (`lemma_str_bytes_eq_iff_view_eq`, `lemma_single_byte_str`, `lemma_encode_utf8_contains_ascii`, `lemma_ascii_char_boundary_after`) built on `vstd::utf8` lemmas. |\n| `isa_start` / `first_end` (private `spec fn`) | Uses `Seq::is_prefix_of` to model the optional `\"rv32\"` or `\"rv64\"` prefix skip. Models the end of the first `_`-delimited segment (single-letter extensions). |\n| `name_at` / `has_name` (private `spec fn`) | Specifies an occurrence of byte sequence `name` within `b[lo..hi)` bounded by `delim` (or range boundaries), or at any position when `delim` is `None`. |\n| `recognized` (private `spec fn`) | Distinguishes the two device-tree formats: `riscv,isa` (reusing `trim_trailing_nul_len`, matching single-byte names in `[isa_start, first_end)` or `_`-delimited names after `first_end`) vs. `riscv,isa-extensions` (NUL-delimited names across the full byte slice). |\n| `bits_for` / `table_bits` (private `spec fn`) | Canonical `Seq::fold_left` bitwise union of `e.flag.bits()` over all entries in `extension_table()` matching `recognized`. |\n| `extension_table()` (private opaque `spec fn`) | Macro-generated `Seq<ExtensionData>` matching `EXTENSION_TABLE`, paired with `lemma_extension_table_wf` (proving all 82 names are non-empty, `<= usize::MAX`, free of `0u8`/`b'_'`, and pairwise distinct). |\n\nAll parser specification helpers remain private to `ostd::arch::riscv::cpu::extension`. `IsaExtensions` uses the existing verified `bitflags` crate (`empty`, `union`, `bits`, `from_bits_retain`) without modifying `verified_libs/bitflags`.\n\nEach extension lookup records its result in a ghost variable and invokes its step lemma after the branches rejoin. The step lemmas use the fixed extension table directly, and the single-character step reuses vstd’s `lemma_seq_contains_after_push`. A shared proof connects `Seq::is_prefix_of` to the slice comparison used by the executable prefix checks.\n\n## Verified Scope\n\n| Function / Entry | Module | Contract / Scope |\n| --- | --- | --- |\n| `parse_isa_string` | `ostd::arch::riscv::cpu::extension` | `requires valid_utf8(isa.value@)` and `returns IsaExtensions::from_bits_retain(table_bits(isa.value@, true))`, preserving the original `isa.as_str().unwrap()`. (`no_unwind` is blocked by upstream callees lacking `no_unwind`: `<[T]>::starts_with`, `<[T]>::iter`, `vstd::array::array_as_slice`, `str::split_at`, `ForLoopGhostIterator::next`, `Iterator::find`, `Option::unwrap`, and `bitflags` methods.) |\n| `parse_isa_extensions_list` | `ostd::arch::riscv::cpu::extension` | Accepts arbitrary byte slices and specifies `returns IsaExtensions::from_bits_retain(table_bits(isa_extensions.value@, false))`. (`no_unwind` is similarly blocked by `Index::index`, `<[T]>::iter`, `Iterator::find`, and `bitflags` methods.) |\n| `EXTENSION_TABLE` | `ostd::arch::riscv::cpu::extension` | Preserves the original slice type `exec const EXTENSION_TABLE: &[ExtensionData]` with `ensures EXTENSION_TABLE@ == extension_table()`. |\n| `init` / `has_extensions` / `GLOBAL_ISA_EXTENSIONS` | `ostd::arch::riscv::cpu::extension` | **Unverified** — kept commented out (deferred until `DEVICE_TREE` and `spin::Once` integration). |\n\n## Executable Code Changes & Justifications\n\nThe `Origin Rust:` blocks document the executable changes and retain the original parser code.\n\n- **Synced with latest Asterinas (`706ea31bb`)**: Updated `ostd/src/arch/riscv/cpu/extension.rs` (commented `init()`, `use bitflags::bitflags;`, `#[derive(Clone, Copy, Debug)]` in `bitflags!` matching `#1016`, `Origin Rust:` blocks), confirmed `ostd/src/arch/riscv/cpu/mod.rs` and all 82 extension entries / 6 `#[ktest]` cases match, and updated `ostd/src/arch/riscv/mod.rs` to `pub mod cpu;`.\n- **Enable `arch::riscv::cpu::extension` in place**: Splits the commented block in `ostd/src/arch/riscv/mod.rs` to enable `pub mod cpu;` (leaving `boot`, `device`, `io`, and `iommu` commented out), and comments out `pub mod context;` and `pub mod local;` in `ostd/src/arch/riscv/cpu/mod.rs` so only the already-uncommented `pub mod extension;` is verified.\n- **Verified `bitflags` `union` (`extensions = extensions.union(ext_data.flag)`)**: Replaces `|=` with `.union(...)` because `BitOrAssign` contracts for `bitflags` are split out into a separate follow-up PR; runtime bit semantics are identical.\n- **`str::starts_with` / `str::split('_')` in `parse_isa_string`**: Replaced with `isa_str.as_bytes().starts_with(b\"rv32\") || isa_str.as_bytes().starts_with(b\"rv64\")`, bounded `b'_'` scans with chained `str::split_at`, and `e.name.chars().next() == Some(ch)` (for latest Asterinas's `e.name.starts_with(ch)`), while preserving the original `isa.as_str().unwrap()`, `ext_start >= isa_str.len()` early return, `for ch in first_part.chars()`, and both direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(...)` lookups without extra executable lookup temporaries.\n  - *Why not specify the original callees directly*: `str::starts_with` (both `&str` and `char` patterns) and `str::split` are generic over the unstable `core::str::pattern::Pattern` trait; `str` range indexing (`&isa_str[a..b]`) lacks an `assume_specification` for `<str as Index<I>>::index` in vendored `vstd` (and `SliceIndex::index` requires unstable `slice_index_methods`), whereas `str::split_at` is stable, O(1), and fully specified. Since `\"rv32\"`, `\"rv64\"`, and `b'_'` are ASCII, byte-level prefix checks and `b'_'` splits coincide identically with UTF-8 char boundaries and `str::split('_')`, and `e.name.chars().next() == Some(ch)` is equivalent to `e.name.starts_with(ch)`.\n- **`slice::split(|&b| b == 0)` and let-chain in `parse_isa_extensions_list`**: Replaced `slice::split` with a bounded `0u8` scan and split latest Asterinas's `if let Ok(ext_name) = ... && let Some(ext_data) = ...` chain into nested `if let` (to attach per-branch proof steps for UTF-8 error skipping vs. table lookup) while keeping `if !str.is_empty()`, `core::str::from_utf8(str)`, and the direct `if let Some(ext_data) = EXTENSION_TABLE.iter().find(|e| e.name == ext_name)` lookup intact without extra executable lookup temporaries.\n  - *Why not specify `slice::split` directly*: `<[T]>::split` and `core::slice::Split` are not specified in vendored `vstd`; adding a complete lazy `FnMut` iterator adapter contract in `vstd_extra` is deferred to a follow-up. The bounded scan visits the exact same NUL-delimited sub-slices in order.\n- **Centralized `fdt` external spec (`vstd_extra::external::fdt`)**: Placed `ExNodeProperty`, `trim_trailing_nul_len`, `lemma_trim_trailing_nul_len`, and `assume_specification[NodeProperty::as_str]` in `verified_libs/vstd_extra/src/external/fdt.rs` with `fdt.workspace = true` (`0.1.5`) in `verified_libs/vstd_extra/Cargo.toml` (matching `ostd`'s existing workspace/lockfile version with zero transitive dependencies).\n- **Prover isolation for `Segment::next` (`ostd/src/mm/frame/segment.rs`)**: Adds `#[verifier::spinoff_prover]` on `Segment::next` to prevent an rlimit regression caused by SMT declaration-order changes when `arch::riscv::cpu::extension` is enabled.\n\n## Trusted Boundaries & Deferred Scope\n\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `admit()`, `assume()`, `#[verifier::external_body]`, or `#[verifier::rlimit]`. The only new trusted boundary is `verified_libs/vstd_extra/src/external/fdt.rs` (`ExNodeProperty` and `assume_specification[NodeProperty::as_str]`), audited directly against `fdt 0.1.5` (`src/node.rs:495-497`).\n- **Bitflags improvements split out**: Unrelated `verified_libs/bitflags/src/lib.rs` contract additions (`from_name`, `*AssignSpecImpl`, open `known_bits`/`unknown_bits`, etc.) from the earlier draft have been removed from this PR and separated into an independent follow-up branch/PR (`prove: complete verified bitflags contracts`).\n- **Deferred / out of scope**:\n  - `init()`, `has_extensions()`, and `GLOBAL_ISA_EXTENSIONS` remain commented out pending `DEVICE_TREE` and `spin::Once` verification on RISC-V.\n  - `ostd::arch::riscv::cpu::{context, local}` and `ostd::arch::riscv::{boot, device, io, iommu}` remain disabled.\n",
       "url": "https://github.com/asterinas/vostd/pull/940",
-      "updatedAt": "2026-12-01T08:56:47Z",
+      "updatedAt": "2026-12-07T11:42:28Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
-      "ciState": "SUCCESS",
+      "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "DIRTY",
-      "ci": "成功"
+      "gate": "UNKNOWN",
+      "ci": "失败"
     },
     {
       "n": 942,
@@ -889,18 +889,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 944,
       "kind": "open",
       "draft": false,
-      "head": "4e876ce0c33860e2edee24b700fee1aa2f8dbf66",
+      "head": "2b4b825546daf8de51b55ca028a921f71d5b839f",
       "title": "prove: verify RISC-V user context data operations",
-      "body": "## Summary\n\nVerify RISC-V user-space CPU context operations in `arch::riscv::{cpu::context, trap}`, including:\n\n- Default initialization of CPU context structures.\n- General-purpose register access and modification (31 getter/setter pairs).\n- Exception handling, TLS, instruction pointer, and stack pointer accessors.\n- Trap frame access and mutable register borrowing.\n\nIntroduce `UserContextView` to model context state. All mutating operations preserve unrelated fields.\n\n## Executable Code Changes\n\n- Replace derived `Default` implementations for `GeneralRegs` and `RawUserContext` with equivalent explicit implementations.\n- Enable the RISC-V CPU context, trap, and user modules with architecture-specific gates, and update `ostd/src/user.rs` to import `crate::arch::trap::TrapFrame` (matching upstream commit `801ab865b`).\n- Migrate `ostd/src/arch/riscv/cpu/context.rs` to workspace `riscv` 0.15.0 (upgraded in #1000): update the `riscv::interrupt` imports, parameterize `UserContext.trap` as `Trap<Interrupt, Exception>`, and use `Exception::InstructionMisaligned` (variant 0) in `UserContext::default` and `CpuExceptionInfo::default` where `riscv` 0.15.0 removed `Exception::Unknown`.\n\n## Trusted Boundaries\n\nAdd transparent external type specifications for `riscv::interrupt::{Trap, supervisor::{Exception, Interrupt}}` in `vstd_extra::external::riscv`, adding `riscv.workspace = true` (`0.15.0`, gated under `[target.'cfg(target_arch = \"riscv64\")'.dependencies]`) to `verified_libs/vstd_extra/Cargo.toml` (no new transitive crates for `ostd`, which already depends on `riscv` on `riscv64`).\n\nNo new `assume`, `admit`, `external_body`, or `assume_specification` is introduced. Note: `ostd/src/lib.rs` and `ostd/src/user.rs` overlap with open PR #989 (`x86_64` `pub mod user;` gating), to be combined on rebase/merge.\n\n## Out of Scope\n\n- Hardware execution, trap entry, and interrupt/page-fault handling.\n- `trap_number`, `trap_error_code`, `UserMode`, and `ReturnReason`.\n- `TrapFrame`'s derived `Default` implementation.\n- Cross-architecture trait-level specifications for `UserContextApi` and `UserContextApiInternal`.\n",
+      "body": "## Summary\n\nVerify RISC-V user-space CPU context data operations in `arch::riscv::{cpu::context, trap::trap}`, including:\n\n- Default zero initialization of `GeneralRegs` (`<GeneralRegs as Default>::default`).\n- General-purpose register access and modification (31 getter/setter pairs).\n- Exception extraction (`take_exception`), TLS pointer (`tls_pointer` / `set_tls_pointer`), instruction pointer, and stack pointer accessors (`UserContextApi`).\n- Trap frame snapshot (`as_trap_frame`) and mutable register borrowing (`general_regs` / `general_regs_mut`).\n\nIntroduce `UserContextView` (`frame: TrapFrame`, `exception: Option<CpuException>`) to model context state. All mutating operations preserve unrelated fields.\n\n## Executable Code Changes\n\n- Replace the derived `Default` implementation on `GeneralRegs` with an equivalent explicit implementation (annotated with adjacent `Origin Rust: #[derive(Default)]`).\n- Gate `pub mod user;` to `#[cfg(target_arch = \"riscv64\")]` in `ostd/src/lib.rs` (with `Origin Rust:` and `rustfmt`-ordered `pub mod specs;`), enable `pub mod cpu;` and `pub mod trap;` in `ostd/src/arch/riscv/mod.rs` (commenting out unverified submodules/items in place), and update `ostd/src/user.rs` to import `crate::arch::trap::TrapFrame` (matching upstream commit `801ab865b`).\n\n## Trusted Boundaries\n\n- Zero trusted boundaries added: no `assume()`, `admit()`, `#[verifier::external_body]`, `assume_specification`, or `axiom fn` is introduced, and no `vstd_extra` / `Cargo.toml` / `Cargo.lock` changes are made.\n- Note: `ostd/src/lib.rs` and `ostd/src/user.rs` overlap with open PR #989 (`x86_64` `pub mod user;` gating) and PR #887, to be combined on rebase/merge.\n\n## Out of Scope\n\n- Hardware execution (`execute`), trap entry, `CpuException::new`, `FpuContext`, and interrupt/page-fault handling.\n- `UserContext`'s derived `Default` and `RawUserContext::default` (depend on unverified `arch::riscv::cpu::extension::has_extensions`).\n- `trap_number`, `trap_error_code`, `UserMode`, and `ReturnReason`.\n- Cross-architecture trait-level specifications for `UserContextApi` and `UserContextApiInternal`.\n",
       "url": "https://github.com/asterinas/vostd/pull/944",
-      "updatedAt": "2026-12-01T09:01:07Z",
+      "updatedAt": "2026-12-07T13:13:31Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "BLOCKED",
       "ci": "失败"
     },
     {
@@ -925,11 +925,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "6b88cee8aa765c70fed6f292d62fe3b731942e83",
+      "head": "3fa1733bec14bb3a479a011d25b870b1b5e94ae0",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-04T09:26:42Z",
+      "updatedAt": "2026-12-07T15:35:06Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -997,29 +997,29 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 954,
       "kind": "open",
       "draft": false,
-      "head": "46f4d2e8d1c6af845f8067daa5c0a3bed0a21ff8",
+      "head": "b35310976743f0c5785a11bcce3b3c2eaf28c741",
       "title": "prove: specify the x86 context switch FFI contract",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/954",
-      "updatedAt": "2026-11-27T03:21:36Z",
+      "updatedAt": "2026-12-07T15:35:04Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
       "n": 955,
       "kind": "open",
       "draft": false,
-      "head": "ac545bfdc2958b0f4f5c84e2c626ae567730b5ac",
+      "head": "8fb9744773a193e9ed59931b10c590fc0617c48f",
       "title": "prove: x86 idt construction",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/955",
-      "updatedAt": "2026-12-07T08:15:16Z",
+      "updatedAt": "2026-12-07T15:35:01Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -1033,11 +1033,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 956,
       "kind": "open",
       "draft": false,
-      "head": "028a49e847f0d308e9a4b272e167a116cd0cf38e",
+      "head": "caf9b86af169a4a99be2b45265e7a46b55954745",
       "title": "prove: verify EFI setup relocation validation",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/956",
-      "updatedAt": "2026-12-07T03:25:08Z",
+      "updatedAt": "2026-12-07T15:34:56Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1188,18 +1188,18 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
       "n": 969,
       "kind": "open",
       "draft": false,
-      "head": "5ed3462c5f09413faeea15ce7edcee1a2003cecf",
+      "head": "6ccb3f200f684d7832db4611d80377a0a883ba15",
       "title": "prove: verify x86 PIT configuration and 8259 PIC initialization",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/969",
-      "updatedAt": "2026-12-07T02:43:16Z",
+      "updatedAt": "2026-12-07T15:34:57Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -1267,19 +1267,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 977,
       "kind": "open",
       "draft": false,
-      "head": "58d91ca5b716aef974850ddefc717c526ea9f945",
+      "head": "247a07e7317dc2c56419b0903ed77577a6fa3961",
       "title": "prove: verify x86 TLB flush and page table activation functions",
-      "body": "## Summary\n\nRestore and adapt four x86-64 memory management functions in `ostd/src/arch/x86/mm/mod.rs` to the per-CPU TLB model introduced in #935 (`TlbModel`, `CpuTlbState`, and `FlushSet`):\n\n- `tlb_flush_addr`\n- `tlb_flush_addr_range`\n- `tlb_flush_all_excluding_global`\n- `activate_page_table`\n\nThe verification covers address validity, page alignment, CR3 flag validity, loop termination, panic freedom, and `TlbModel` state transitions under the specified preconditions:\n\n- **`ostd/specs/task/cpu_core.rs`**: Add `CpuExecContext` (`!Send + !Sync`, `#[verifier::type_invariant]`, `View = CpuCoreOwnerView`, no public proof constructor) and `lemma_exec_context_cpu_range` as a shared execution-context witness binding local hardware operations to the physically executing, pinned CPU.\n- **`ostd/specs/mm/tlb.rs`**: Add `FlushSet::{addr, range, invalidates}`, `CpuTlbState::{apply_flush, activate}` with `lemma_apply_flush_empty` / `lemma_apply_flush_join`, and `TlbModel::cpu_updated`, keeping `TlbModel`'s internal state private.\n- **`ostd/src/mm/tlb.rs`**: Reuse `FlushSet::addr` and `FlushSet::range` in `TlbFlushOp::view`.\n- **`ostd/src/arch/x86/mm/mod.rs`**:\n  - `tlb_flush_addr` verifies canonical address validation (`VirtAddr::new`) and applies `FlushSet::addr(vaddr)` to the executing CPU (`exec.cpu()@` via `Tracked<&CpuExecContext>`).\n  - `tlb_flush_addr_range` verifies the `Range::step_by(PAGE_SIZE)` loop against `FlushSet::range(*range)` via `tlb_flush_addr`, keeping `&CpuExecContext` fixed throughout the loop.\n  - `tlb_flush_all_excluding_global` applies `FlushSet::all_user()` (under `CR4.PCIDE == 0`).\n  - `activate_page_table` verifies physical address validity and alignment (`valid_arch_paddr`, `PhysFrame::from_start_address(...).unwrap()`), and `CachePolicy` / CR3 flag dispatch, and applies `activate(root_paddr).apply_flush(FlushSet::all_user())` (under `CR4.PCIDE == 0`).\n\n## Executable Code Changes\n\nThe upstream Asterinas bodies (including the `step_by` loop) are restored. In `ostd/src/arch/x86/mm/mod.rs`, the two raw hardware-instruction calls inside verified functions are factored into private one-line `#[inline(always)]` wrappers:\n\n- `tlb_flush_virt_addr(addr)` wrapping `tlb::flush(addr)` (called by `tlb_flush_addr`).\n- `write_cr3(frame, flags)` wrapping `unsafe { Cr3::write(frame, flags) }` (called by `activate_page_table`).\n\n**Justification**: Verus `assume_specification` on external `x86_64` functions cannot accept extra `Tracked<&mut TlbModel>` / `Tracked<&CpuExecContext>` parameters, and `TlbModel` intentionally keeps its state private so proofs cannot forge it or drop stale entries (#935). Isolating only the hardware instruction calls preserves identical runtime behavior while keeping all surrounding Rust checks and `tlb_flush_addr_range` verified.\n\n## Trusted Boundaries\n\n- **`ostd/src/arch/x86/mm/mod.rs`**: Three minimal `#[verifier::external_body]` hardware primitives (`tlb_flush_virt_addr`, `tlb_flush_all_excluding_global`, and `write_cr3`) bridge `invlpg`, CR3 reload, and CR3 write to `TlbModel` on `exec.cpu()@` (assuming `CR4.PCIDE == 0` and that `CpuExecContext` is supplied only by the trusted execution-context boundary).\n- **`verified_libs/vstd_extra/src/external/x86.rs`**: Audited specifications for `x86_64` 0.15.5 `VirtAddr`, `PhysAddr`, `PageSize`/`Size4KiB`/`PhysFrame`, and `Cr3Flags` (assuming `memory_encryption` is disabled).\n- **`verified_libs/vstd_extra/src/external/iter.rs`**: `StepBy` and `Iterator::step_by`, including an iterator-model axiom for `Range<usize>`, pending upstream `vstd` support.\n\nNo `admit()` or `assume()` is introduced.\n\n## Out of Scope\n\n- `tlb_flush_all_including_global`, `current_page_table_paddr`, and `Debug` for `PageTableEntry`.\n- Restoring cross-module callers (e.g. `TlbFlushOp::perform_on_current`, `OpsStack::flush_all`, `PageTableNode::activate`) and adapting RISC-V / LoongArch arch flush functions.\n",
+      "body": "## Summary\n\nRestore and adapt four x86-64 memory management functions in `ostd/src/arch/x86/mm/mod.rs` to the per-CPU TLB model introduced in #935 (`TlbModel`, `CpuTlbState`, and `FlushSet`):\n\n- `tlb_flush_addr`\n- `tlb_flush_addr_range`\n- `tlb_flush_all_excluding_global`\n- `activate_page_table`\n\nThe verification covers address validity, page alignment, CR3 flag validity, loop termination, panic freedom, and `TlbModel` state transitions under the specified preconditions:\n\n- **`ostd/specs/task/cpu_core.rs`**: Add `CpuExecContext` (`!Send + !Sync`, `pub open` `#[verifier::type_invariant]` bounding `0 <= self.cpu()@ < cpu_count()`, `View = CpuCoreOwnerView`, no public proof constructor) as a shared execution-context witness binding local hardware operations to the physically executing, pinned CPU.\n- **`ostd/specs/mm/tlb.rs`**: Add `FlushSet::{addr, range, invalidates}`, `CpuTlbState::{apply_flush, activate}` with `lemma_apply_flush_empty` / `lemma_apply_flush_join`, and `TlbModel::cpu_updated` (checking `0 <= cpu < cpu_count()`), keeping `TlbModel`'s internal state private.\n- **`ostd/src/mm/tlb.rs`**: Reuse `FlushSet::addr` and `FlushSet::range` in `TlbFlushOp::view`.\n- **`ostd/src/arch/x86/mm/mod.rs`**:\n  - `tlb_flush_addr` verifies canonical address validation (`VirtAddr::new`) and applies `FlushSet::addr(vaddr)` to the executing CPU (`exec.cpu()@` via `Tracked<&CpuExecContext>`).\n  - `tlb_flush_addr_range` verifies the `Range::step_by(PAGE_SIZE)` loop against `FlushSet::range(*range)` via `tlb_flush_addr`, keeping `&CpuExecContext` fixed throughout the loop.\n  - `tlb_flush_all_excluding_global` applies `FlushSet::all_user()` (under `CR4.PCIDE == 0`).\n  - `activate_page_table` verifies physical address validity and alignment (`valid_arch_paddr`, `PhysFrame::from_start_address(...).unwrap()`), and `CachePolicy` / CR3 flag dispatch, and applies `activate(root_paddr).apply_flush(FlushSet::all_user())` (under `CR4.PCIDE == 0`).\n\n## Executable Code Changes\n\nThe upstream Asterinas bodies (including the `step_by` loop) are restored. In `ostd/src/arch/x86/mm/mod.rs`, the two raw hardware-instruction calls inside verified functions are factored into private one-line `#[inline(always)]` wrappers:\n\n- `tlb_flush_virt_addr(addr)` wrapping `tlb::flush(addr)` (called by `tlb_flush_addr`).\n- `write_cr3(frame, flags)` wrapping `unsafe { Cr3::write(frame, flags) }` (called by `activate_page_table`).\n\n**Justification**: Verus `assume_specification` on external `x86_64` functions cannot accept extra `Tracked<&mut TlbModel>` / `Tracked<&CpuExecContext>` parameters, and `TlbModel` intentionally keeps its state private so proofs cannot forge it or drop stale entries (#935). Isolating only the hardware instruction calls preserves identical runtime behavior while keeping all surrounding Rust checks and `tlb_flush_addr_range` verified.\n\n## Trusted Boundaries\n\n- **`ostd/src/arch/x86/mm/mod.rs`**: Three minimal `#[verifier::external_body]` hardware primitives (`tlb_flush_virt_addr`, `tlb_flush_all_excluding_global`, and `write_cr3`) bridge `invlpg`, CR3 reload, and CR3 write to `TlbModel` on `exec.cpu()@` (assuming `CR4.PCIDE == 0` and that `CpuExecContext` is supplied only by the trusted execution-context boundary).\n- **`verified_libs/vstd_extra/src/external/x86.rs`**: Audited specifications for `x86_64` 0.15.5 `VirtAddr`, `PhysAddr`, `PageSize`/`Size4KiB` (with `#[verifier::assume_external_impl]` on `impl PageSizeSpecImpl for Size4KiB`), `PhysFrame`, and `Cr3Flags` (`X86_CR3_PWT_BITS` / `X86_CR3_PCD_BITS`, assuming `memory_encryption` is disabled).\n- **`verified_libs/vstd_extra/src/external/iter.rs`**: `StepBy` and `Iterator::step_by`, including an iterator-model axiom for `Range<usize>`, pending upstream `vstd` support.\n\nNo `admit()` or `assume()` is introduced.\n\n## Out of Scope\n\n- `tlb_flush_all_including_global`, `current_page_table_paddr`, and `Debug` for `PageTableEntry`.\n- Restoring cross-module callers (e.g. `TlbFlushOp::perform_on_current`, `OpsStack::flush_all`, `PageTableNode::activate`) and adapting RISC-V / LoongArch arch flush functions.\n- `opens_invariants none` / `no_unwind` on `tlb_flush_addr_range` and `activate_page_table` (blocked by upstream `vstd` iterator / `Result::unwrap` effect clauses).\n",
       "url": "https://github.com/asterinas/vostd/pull/977",
-      "updatedAt": "2026-12-01T10:53:52Z",
+      "updatedAt": "2026-12-07T13:13:09Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
-      "ciState": "SUCCESS",
+      "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "DIRTY",
-      "ci": "成功"
+      "gate": "BLOCKED",
+      "ci": "失败"
     },
     {
       "n": 978,
@@ -1339,19 +1339,19 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 981,
       "kind": "open",
       "draft": false,
-      "head": "d3e35705243714a02db50c7785ec479948edd64f",
-      "title": "prove: verify x86 MMIO window construction and ACPI table lookup",
-      "body": "## Summary\n\nVerify x86 early-boot MMIO window construction and ACPI table discovery in `arch::x86::{io, kernel::acpi}`, including:\n\n- Low/high MMIO window discovery, alignment, and `IoMemAllocatorBuilder` construction (`construct_io_mem_allocator_builder`).\n- Linear-mapped ACPI physical region mapping and unmapping (`AcpiMemoryHandler`).\n- Firmware ACPI table lookup across all `BootloaderAcpiArg` paths (`get_acpi_tables`).\n\nIntroduce a tracked `EarlyBootInfoInit` witness in `ostd::boot` and external specs in `vstd_extra::external::{acpi, iter, ptr}`.\n\n## Executable Code Changes\n\n- Wrap `EARLY_INFO.get()` in a 1-line `boot::get_early_info()` helper.\n- Rebuild the `Filter` chain (with intermediate bindings) instead of cloning a closure-backed iterator in `construct_io_mem_allocator_builder`.\n- Replace `usize as *mut T` with `core::ptr::with_exposed_provenance_mut` in `AcpiMemoryHandler::map_physical_region`.\n- Comment out `log::warn!` in `get_acpi_tables`, matching existing verified-module convention.\n\n## Trusted Boundaries\n\n- External specs for `acpi`, `Iterator::max_by`, and `core::ptr::with_exposed_provenance_mut` in `vstd_extra::external::{acpi, iter, ptr}`.\n- One 1-line `#[verifier::external_body]` (`boot::get_early_info`), `#[verifier::assume_compatibility_with_trait_spec]` on `AcpiMemoryHandler::map_physical_region`, and the model axiom for `AcpiMemoryHandler`.\n- No `assume()`, `admit()`, or `allowed_to_panic_if(true)` is introduced.\n\n## Out of Scope\n\n- Boot-time `EARLY_INFO` initialization and minting of `EarlyBootInfoInit`.\n- Firmware ACPI table validity and internal verification of the `acpi` / `log` crates.\n- Remaining unverified items in `ostd::boot` and downstream unverified callers.\n\n---\n\n<details>\n<summary>Detailed Specification &amp; Verification Notes</summary>\n\n### Summary\n\nVerify `construct_io_mem_allocator_builder` in `ostd::arch::x86::io` (32/32 Verified, +30 Verified LoC, 0 Trusted, 0 Unverified) and `AcpiMemoryHandler` / `get_acpi_tables` in `ostd::arch::x86::kernel::acpi` (39/39 Verified, +39 Verified LoC, 0 Trusted, 0 Unverified), backed by an unforgeable `EarlyBootInfoInit` witness in `ostd::boot` and centralized external specifications in `vstd_extra::external::{acpi, iter, ptr}`.\n\n### Specification Models & Contracts\n\n| Item | What It Provides |\n| --- | --- |\n| `EarlyBootInfoInit` (tracked, `ostd::boot`) | Unforgeable linear witness in private submodule `early_info_witness` (private `ghost info: EarlyBootInfo`, closed `View`, no verified constructor) representing monotone write-once initialization of `EARLY_INFO`. |\n| `get_early_info` (`ostd::boot`) | 1-line `#[verifier::external_body]` wrapper over `EARLY_INFO.get()` taking `Tracked<&EarlyBootInfoInit>`; ensures `ret matches Some(info) && *info == init@`, `opens_invariants none`, `no_unwind`. |\n| `is_mmio_candidate_region` / `max_by_base` / `tolm_region` / `tohm_region` / `expected_mmio_ranges` (`ostd::arch::x86::io`) | Functional `Seq::filter` + `Seq::fold_left` model of TOLM/TOHM candidate selection, last-maximal `base()` tie-breaking, and aligned `[low_mmio, high_mmio]` windows (`Seq<Range<usize>>`). |\n| `valid_bootloader_acpi_tables` / `expected_acpi_tables` (`ostd::arch::x86::kernel::acpi`) | Per-variant (`Rsdp`, `Rsdt`, `Xsdt`, `NotProvided`) firmware lookup preconditions and exact modeled `Option<AcpiTables<AcpiMemoryHandler>>` return value, preserving the fallible BIOS `Err(_) => None` path. |\n| `vstd_extra::external::acpi` | External type/trait proxies (`ExSdtHeader`, `ExAcpiError`, `ExRsdp`, `ExAcpiHandler` with `unmap_physical_region`, `ExPhysicalMapping`, `ExAcpiTables`), field-projection traits (`PhysicalMappingSpec`, `AcpiTablesSpec`), `#[verifier::when_used_as_spec]` on `PhysicalMapping::physical_start`, length-checked `PhysicalMapping::new` (`size_of::<T>() <= region_length <= mapped_length`), model-validity predicate `obeys_acpi_handler_model::<H>()`, and `returns`-based `assume_specification` for `AcpiTables::{from_rsdp, from_rsdt}` and `Rsdp::search_for_on_bios`. |\n| `vstd_extra::external::iter` | `ExIteratorMaxBy` for `Iterator::max_by` (requiring `forall\\|x, y\\| compare.requires((x, y))`), opaque `comparator_agrees_with_preorder`, and `axiom_iterator_max_by_postcondition` characterizing consumption, emptiness, membership, and last-maximal optimality. |\n| `vstd_extra::external::ptr` | `assume_specification` for `core::ptr::with_exposed_provenance_mut::<T>` ensuring `ret.addr() == addr`, `opens_invariants none`, `no_unwind` without forging provenance. |\n\n### Verified Scope\n\n| Function / Entry | Module | Contract / Scope |\n| --- | --- | --- |\n| `construct_io_mem_allocator_builder` | `ostd::arch::x86::io` | Under `EarlyBootInfoInit` and exact TOLM/TOHM alignment bounds (`<= 0xF000_0000` for TOLM; `<= 0x7FFF_0000_0000` when TOHM exists), proves panic/overflow freedom, `ret@ == expected_mmio_ranges(...)`, `ret.has_registered_windows() == usize_ranges_match_registered(ret@)`, return window ordering `ret@[0].start < ret@[0].end == 0x1_0000_0000 <= ret@[1].start < ret@[1].end == 0x8000_0000_0000`, and `0x1000_0000` / `0x1_0000_0000` alignment. |\n| `AcpiMemoryHandler::map_physical_region` | `ostd::arch::x86::kernel::acpi` | Under `physical_address + LINEAR_MAPPING_BASE_VADDR < usize::MAX` and `size >= size_of::<T>()`, proves non-overflow `paddr_to_vaddr`, non-null `NonNull::new`, and all five `PhysicalMapping` fields (`physical_start`, `virtual_start_spec`, `region_length_spec`, `mapped_length_spec`, `handler_spec`). |\n| `AcpiMemoryHandler::unmap_physical_region` | `ostd::arch::x86::kernel::acpi` | Verified directly against `ExAcpiHandler::unmap_physical_region` without `assume_compatibility_with_trait_spec`. |\n| `get_acpi_tables` | `ostd::arch::x86::kernel::acpi` | Under `EarlyBootInfoInit` and `valid_bootloader_acpi_tables(boot_info@.acpi_arg)`, proves `returns expected_acpi_tables(...)`, `tables.handler_spec() == (AcpiMemoryHandler {})`, and `revision_spec()` (`0` for `Rsdt`, `1` for `Xsdt`). |\n| `BootloaderAcpiArg` / `EarlyBootInfo` / `get_early_info` | `ostd::boot` | Marked `#[verus_verify]` with cross-architecture compatibility (`x86_64`, `riscv64`, `loongarch64`); `get_early_info` bridges `EARLY_INFO.get()` via `Tracked<&EarlyBootInfoInit>`. |\n\n### Executable Code Changes & Justifications\n\nPer `AGENTS.md`, executable edits are minimal and annotated with adjacent `Origin Rust:` comments (or `/* ... */` for disabled logging):\n\n- **`boot::get_early_info()` (`ostd/src/boot/mod.rs`)**: Verus cannot reference `spin::Once` static `EARLY_INFO` directly in specifications or track its write-once initialization state; a 1-line `#[verifier::external_body]` wrapper preserves `EARLY_INFO` unchanged across all architectures.\n- **Iterator pipeline bindings and filter reconstruction (`ostd/src/arch/x86/io.rs`)**: Verus does not recognize `Clone` on closure-backed `Filter` iterators and requires intermediate iterator bindings to relate prophetic iterator models across `filter`/`max_by`; constructing the identical filter twice preserves evaluation order and values.\n- **`core::ptr::with_exposed_provenance_mut` (`ostd/src/arch/x86/kernel/acpi/mod.rs`)**: Verus rejects `usize as *mut T` (``error: Verus does not currently support this cast: `usize` to `*mut T/#0` `` at `ostd/src/arch/x86/kernel/acpi/mod.rs:112:44`, and likewise rejects `usize as *mut u8`); `vstd::raw_ptr::with_exposed_provenance` requires a tracked `IsExposed` token unavailable for linear-mapped physical addresses; `core::ptr::with_exposed_provenance_mut::<T>` has identical runtime semantics (`addr as *mut T`).\n- **Disabled `log::warn!` (`ostd/src/arch/x86/kernel/acpi/mod.rs`)**: `use log::warn;` and `warn!(\"ACPI info not found!\");` are wrapped in `/* ... */` in place, following existing repository convention (`ostd/src/io/io_mem/allocator.rs`, `ostd/src/io/io_port/allocator.rs`) instead of adding an `external_body` helper.\n- **`usize_ranges_match_registered` re-export (`ostd/src/io/io_mem/mod.rs`)**: Spec-only `pub(crate)` re-export in a separate verification-import group (zero runtime change) so callers of `construct_io_mem_allocator_builder` can discharge `crate::io::init`'s `has_registered_windows()` precondition.\n\n### Trusted Boundaries & Deferred Scope\n\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `assume()`, `admit()`, or `allowed_to_panic_if(true)`.\n  - Third-party and `core` specifications are centralized in `vstd_extra::external::{acpi, iter, ptr}` and audited against `acpi 5.2.0`, `spin 0.9.8`, and Rust 1.100.0 `core`. Both `core` specs (`Iterator::max_by`, `core::ptr::with_exposed_provenance_mut`) carry `TODO` notes to upstream to Verus `vstd`.\n  - `axiom_iterator_max_by_postcondition` follows the `axiom_iterator_max_postcondition` precedent in `vstd_extra::external::iter` (currently instantiated only for `Filter<Filter<core::slice::Iter<'_, MemoryRegion>, _>, _>`, where Rust 1.100's `Filter::{fold, try_fold}` agree with `next`).\n  - The sole in-crate `#[verifier::external_body]` boundary is the 1-line helper `boot::get_early_info()`.\n  - `AcpiMemoryHandler::map_physical_region` retains `#[verifier::assume_compatibility_with_trait_spec]` because declaring `map_physical_region` in `ExAcpiHandler` hits a Verus `recursive_types.rs` trait-impl SCC cycle through `PhysicalMapping::<Self, T>::new`.\n  - `axiom_acpi_memory_handler_obeys_model` admits `obeys_acpi_handler_model::<AcpiMemoryHandler>()` solely for the reviewed zero-sized pure `AcpiMemoryHandler` struct (which `vstd_extra` cannot reference directly).\n- **Deferred / out of scope**:\n  - Boot-time initialization of `EARLY_INFO` and minting of `EarlyBootInfoInit` (no current verified caller).\n  - Hardware-level validity of firmware ACPI tables (`valid_acpi_rsdp`, `valid_acpi_rsdt`, `valid_bios_rsdp_search`).\n  - Downstream unverified callers (`late_init_on_bsp` in `ostd/src/arch/x86/mod.rs`, `acpi::{dmar, remapping}` integration).\n\n</details>\n",
+      "head": "43f0b180834a080349d3f53c3221614ea37028dd",
+      "title": "prove: verify x86 MMIO window construction and ACPI memory mapping",
+      "body": "## Summary\n\nVerify x86 early-boot MMIO window construction (`construct_io_mem_allocator_builder`) in `ostd/src/arch/x86/io/mod.rs` and linear-mapped ACPI physical region mapping/unmapping (`AcpiMemoryHandler`) in `ostd/src/arch/x86/kernel/acpi/mod.rs`:\n\n- Low/high MMIO window discovery, 1 MiB alignment, and `IoMemAllocatorBuilder` construction (`construct_io_mem_allocator_builder`).\n- Linear-mapped ACPI physical region metadata and unmapping (`AcpiMemoryHandler::{map_physical_region, unmap_physical_region}`).\n\nIntroduce a tracked `EarlyBootInfoInit` witness in `ostd::boot` and external specs in `vstd_extra::external::{acpi, iter, ptr}`.\n\n## Executable Code Changes\n\n- Wrap `EARLY_INFO.get()` in a 1-line `boot::get_early_info()` helper (`ostd/src/boot/mod.rs`).\n- Rebuild the `Filter` chain (with intermediate bindings) instead of cloning a closure-backed iterator in `construct_io_mem_allocator_builder` (`ostd/src/arch/x86/io/mod.rs`).\n- Replace `usize as *mut T` with `core::ptr::with_exposed_provenance_mut` in `AcpiMemoryHandler::map_physical_region` (`ostd/src/arch/x86/kernel/acpi/mod.rs`).\n- `get_acpi_tables()` in `ostd/src/arch/x86/kernel/acpi/mod.rs` is left unchanged (unverified).\n\n## Trusted Boundaries\n\n- External specs in `vstd_extra::external::{acpi, iter, ptr}` (`acpi 5.2.0` `ExAcpiHandler`/`ExPhysicalMapping`/`PhysicalMapping::{new, physical_start}`, `Iterator::max_by` with `axiom_iterator_max_by_postcondition` scoped to `Filter<Filter<Iter<'a, A>, P1>, P2>`, and `core::ptr::with_exposed_provenance_mut`).\n- One 1-line `#[verifier::external_body]` wrapper (`boot::get_early_info`) and `#[verifier::assume_compatibility_with_trait_spec]` on `AcpiMemoryHandler::map_physical_region`.\n- No `assume()`, `admit()`, or `allowed_to_panic_if(true)` is introduced.\n\n## Out of Scope\n\n- Boot-time `EARLY_INFO` initialization, minting of `EarlyBootInfoInit`, and `get_acpi_tables()` / `dmar` / `late_init_on_bsp` verification.\n- Pointer-level provenance/dereference validity for ACPI mappings (`acpi_mapping_is_valid` remains a caller obligation) and internal verification of `acpi`.\n- Remaining unverified items in `ostd::boot` and downstream unverified callers.\n\n---\n\n<details>\n<summary>Detailed Specification &amp; Verification Notes</summary>\n\n### Summary\n\nVerify `construct_io_mem_allocator_builder` in `ostd/src/arch/x86/io/mod.rs` and `AcpiMemoryHandler::{map_physical_region, unmap_physical_region}` in `ostd/src/arch/x86/kernel/acpi/mod.rs`, backed by an unforgeable `EarlyBootInfoInit` witness + `#[verifier::external_body]` `boot::get_early_info` in `ostd/src/boot/mod.rs`, `#[verifier::assume_compatibility_with_trait_spec]` on `map_physical_region`, and centralized external specifications in `vstd_extra::external::{acpi, iter, ptr}`.\n\n### Specification Models & Contracts\n\n| Item | What It Provides |\n| --- | --- |\n| `EarlyBootInfoInit` (tracked, `ostd::boot`) | Unforgeable linear witness in private submodule `early_info_witness` (private `ghost info: EarlyBootInfo`, closed `View`, no verified constructor yet) representing monotone write-once initialization of `EARLY_INFO`. |\n| `get_early_info` (`ostd::boot`) | 1-line `#[verifier::external_body]` wrapper over `EARLY_INFO.get()` taking `Tracked<&EarlyBootInfoInit>`; ensures `ret matches Some(info) && *info == init@`, `opens_invariants none`, `no_unwind`. |\n| `is_mmio_candidate_region` / `max_by_base` / `tolm_region` / `tohm_region` / `expected_mmio_ranges` (`ostd::arch::x86::io`) | Functional `Seq::filter` + `Seq::fold_left` model of TOLM/TOHM candidate selection (`< LOW_MMIO_TOP` / `>= LOW_MMIO_TOP`), last-maximal `base()` tie-breaking, and 1 MiB-aligned `[low_mmio, high_mmio]` windows (`Seq<Range<usize>>`). |\n| `vstd_extra::external::acpi` | External type/trait proxies (`ExSdtHeader`, `ExAcpiHandler` with `unmap_physical_region`, `ExPhysicalMapping`), `PhysicalMappingSpec`, `acpi_mapping_is_valid`, `#[verifier::when_used_as_spec]` on `PhysicalMapping::physical_start`, and `PhysicalMapping::new` (`size_of::<T>() <= region_length <= mapped_length` and `acpi_mapping_is_valid`). |\n| `vstd_extra::external::iter` | `ExIteratorMaxBy` for `Iterator::max_by`, prophetic `comparator_agrees_with_preorder`, and `axiom_iterator_max_by_postcondition` scoped to `Filter<Filter<Iter<'a, A>, P1>, P2>` characterizing consumption, emptiness, membership, and last-maximal optimality. |\n| `vstd_extra::external::ptr` | `assume_specification` for `core::ptr::with_exposed_provenance_mut::<T>` ensuring `ret.addr() == addr`, `opens_invariants none`, `no_unwind` without forging provenance. |\n\n### Verified Scope\n\n| Function / Entry | Module | Contract / Scope |\n| --- | --- | --- |\n| `construct_io_mem_allocator_builder` | `ostd::arch::x86::io` | Under `EarlyBootInfoInit` and exact TOLM/TOHM alignment bounds (`<= 0xFFF0_0000` for TOLM; `<= 0xF_FFFF_FFF0_0000` when TOHM exists), proves panic/overflow freedom, `ret@ == expected_mmio_ranges(...)`, `ret.has_registered_windows() == usize_ranges_match_registered(ret@)`, window ordering `ret@[0].start < ret@[0].end == 0x1_0000_0000 <= ret@[1].start < ret@[1].end == 0x10_0000_0000_0000`, and `0x10_0000` alignment for both windows. |\n| `AcpiMemoryHandler::map_physical_region` | `ostd::arch::x86::kernel::acpi` | Under `physical_address + LINEAR_MAPPING_BASE_VADDR < usize::MAX`, `size >= size_of::<T>()`, and `acpi_mapping_is_valid::<T>(physical_address, paddr_to_vaddr(physical_address), size)`, proves non-overflow `paddr_to_vaddr`, non-null `NonNull::new`, and all five `PhysicalMapping` fields (`physical_start`, `virtual_start_spec`, `region_length_spec`, `mapped_length_spec`, `handler_spec`). |\n| `AcpiMemoryHandler::unmap_physical_region` | `ostd::arch::x86::kernel::acpi` | Verified directly against `ExAcpiHandler::unmap_physical_region` without `assume_compatibility_with_trait_spec`. |\n| `BootloaderAcpiArg` / `EarlyBootInfo` / `get_early_info` | `ostd::boot` | Marked `#[verus_verify]` with cross-architecture compatibility (`x86_64`, `riscv64`, `loongarch64`); `get_early_info` bridges `EARLY_INFO.get()` via `Tracked<&EarlyBootInfoInit>`. |\n\n### Executable Code Changes & Justifications\n\nPer `AGENTS.md`, executable edits are minimal and annotated with adjacent `Origin Rust:` comments:\n\n- **`boot::get_early_info()` (`ostd/src/boot/mod.rs`)**: Verus cannot reference `spin::Once` static `EARLY_INFO` directly in specifications or track its write-once initialization state; a 1-line `#[verifier::external_body]` wrapper preserves `EARLY_INFO` unchanged across all architectures.\n- **Iterator pipeline bindings and filter reconstruction (`ostd/src/arch/x86/io/mod.rs`)**: Verus `Clone` does not preserve the filter's iterator model and Verus requires intermediate iterator bindings to relate prophetic iterator models across `filter`/`max_by`; constructing the identical filter twice preserves evaluation order and values.\n- **`core::ptr::with_exposed_provenance_mut` (`ostd/src/arch/x86/kernel/acpi/mod.rs`)**: Verus rejects `usize as *mut T` (and `usize as *mut u8`); `vstd::raw_ptr::with_exposed_provenance` requires a tracked `IsExposed` token unavailable for linear-mapped physical addresses; `core::ptr::with_exposed_provenance_mut::<T>` has identical runtime semantics (`addr as *mut T`).\n- **`usize_ranges_match_registered` re-export (`ostd/src/io/io_mem/mod.rs`)**: Spec-only `pub(crate)` re-export in a separate verification-import group (zero runtime change) so callers of `construct_io_mem_allocator_builder` can discharge `crate::io::init`'s `has_registered_windows()` precondition.\n\n### Trusted Boundaries & Deferred Scope\n\n- **No cheating / trusted boundary inventory**: This PR introduces **no** `assume()`, `admit()`, or `allowed_to_panic_if(true)`.\n  - Third-party and `core` specifications are centralized in `vstd_extra::external::{acpi, iter, ptr}` and audited against `acpi 5.2.0`, `spin 0.9.8`, and Rust `core`. Both `core` specs (`Iterator::max_by`, `core::ptr::with_exposed_provenance_mut`) carry `TODO` notes to upstream to Verus `vstd`.\n  - `axiom_iterator_max_by_postcondition` is restricted to `Filter<Filter<Iter<'a, A>, P1>, P2>`, matching the `axiom_iterator_max_postcondition` precedent in `vstd_extra::external::iter`.\n  - The sole in-crate `#[verifier::external_body]` boundary is the 1-line helper `boot::get_early_info()`.\n  - `AcpiMemoryHandler::map_physical_region` retains `#[verifier::assume_compatibility_with_trait_spec]` because declaring `map_physical_region` in `ExAcpiHandler` hits a Verus `recursive_types.rs` trait-impl SCC cycle through `PhysicalMapping::<Self, T>::new`.\n- **Deferred / out of scope**:\n  - Boot-time initialization of `EARLY_INFO` and minting of `EarlyBootInfoInit` (no current verified caller).\n  - Verification of `get_acpi_tables()` (left verbatim from `main` pending `spin::Once::call_once` and `warn!` support), pointer-level ACPI validity beyond `acpi_mapping_is_valid`, `dmar`/`remapping` integration, and `late_init_on_bsp`.\n\n</details>\n",
       "url": "https://github.com/asterinas/vostd/pull/981",
-      "updatedAt": "2026-11-26T16:51:55Z",
+      "updatedAt": "2026-12-07T13:38:25Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
-      "ciState": "SUCCESS",
+      "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "DIRTY",
-      "ci": "成功"
+      "gate": "UNKNOWN",
+      "ci": "失败"
     },
     {
       "n": 983,
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1409,6 +1409,13 @@ window.PLAN_PR_SNAPSHOT = {
     }
   ],
   "candidates": [
+    {
+      "n": 1037,
+      "title": "prove: TLB flush queue traversal and reset",
+      "url": "https://github.com/asterinas/vostd/pull/1037",
+      "head": "6f6339e88e9a9aa148af40534eb49f50a88bd123",
+      "updatedAt": "2026-12-07T18:05:57Z"
+    },
     {
       "n": 1032,
       "title": "prove: log",
@@ -1441,15 +1448,15 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1019,
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
-      "head": "04f1837bf9ad7139a7dd5547204839de985495ba",
-      "updatedAt": "2026-12-04T18:48:59Z"
+      "head": "83ba2aac0b7cc2dae0a3841374387097b04d8ff1",
+      "updatedAt": "2026-12-07T17:32:34Z"
     },
     {
       "n": 1010,
-      "title": "prove: verify LoongArch UART serial driver",
+      "title": "prove: verify LoongArch serial MMIO register access",
       "url": "https://github.com/asterinas/vostd/pull/1010",
-      "head": "ac04199e52267084a096c48c9ae6edfcf49587a8",
-      "updatedAt": "2026-11-30T03:29:00Z"
+      "head": "b884553d3306250173e005309b029afa1dbb55cf",
+      "updatedAt": "2026-12-07T13:57:00Z"
     },
     {
       "n": 1004,
@@ -1462,36 +1469,36 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1002,
       "title": "prove: verify LoongArch EIOINTC interrupt controller",
       "url": "https://github.com/asterinas/vostd/pull/1002",
-      "head": "aa8f30350c102a86affd1ea044fa86b4864eb01b",
-      "updatedAt": "2026-12-01T03:51:16Z"
+      "head": "de8713dddd10c8c893e580caeed3a8a4873a720d",
+      "updatedAt": "2026-12-07T15:15:39Z"
     },
     {
       "n": 995,
       "title": "prove: verify x86 TDX trap-frame register accessors",
       "url": "https://github.com/asterinas/vostd/pull/995",
-      "head": "35e3af49c571d109259cab7de55822ffb003dbf2",
-      "updatedAt": "2026-12-01T03:51:44Z"
+      "head": "545c18a21fccf562efe711bc9dbb89e7a4c52a5f",
+      "updatedAt": "2026-12-07T11:42:26Z"
     },
     {
       "n": 994,
       "title": "prove: verify bzImage EFI command-line loading and page allocation",
       "url": "https://github.com/asterinas/vostd/pull/994",
-      "head": "08df5d67e778a443a54ad34144d745a413be15b7",
-      "updatedAt": "2026-12-03T05:05:37Z"
+      "head": "ba3db4dd75bd5b5e1b11ca1d1f57ab54fc6716a6",
+      "updatedAt": "2026-12-07T18:16:17Z"
     },
     {
       "n": 989,
       "title": "prove: verify x86 user context trap frame projection",
       "url": "https://github.com/asterinas/vostd/pull/989",
-      "head": "18d1bbca2d1bad1042a143fa8923b3273cf23cfa",
-      "updatedAt": "2026-11-28T08:34:38Z"
+      "head": "275baef84a23097dc9b7637b7597c3c5a394613e",
+      "updatedAt": "2026-12-07T15:40:25Z"
     },
     {
       "n": 986,
       "title": "prove: verify x86 I/O APIC register access and redirection entry masking",
       "url": "https://github.com/asterinas/vostd/pull/986",
-      "head": "1c6db872e42d8cf6308372956421a8be3b691a86",
-      "updatedAt": "2026-11-30T13:40:13Z"
+      "head": "7aa19862f6bf58d408e3da13acbf4755307eaa63",
+      "updatedAt": "2026-12-07T13:39:01Z"
     }
   ]
 };
