@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:15:02.358Z",
+  "generatedAt": "2026-12-10T22:58:04.688Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -108,7 +108,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -144,7 +144,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -252,7 +252,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "失败"
     },
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -306,7 +306,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1188,7 +1188,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1350,7 +1350,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1410,53 +1410,53 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
+      "n": 1058,
+      "title": "prove: Verify PVH boot metadata conversions",
+      "url": "https://github.com/asterinas/vostd/pull/1058",
+      "head": "bc42ee366f39b8c7b658bc2e6ed892a9a9ad5221",
+      "updatedAt": "2026-12-10T08:26:07Z"
+    },
+    {
+      "n": 1057,
+      "title": "prove: Verify UserMode accessors and default hooks",
+      "url": "https://github.com/asterinas/vostd/pull/1057",
+      "head": "7afc176cbce0fc9eedbbd913a2a47d5d69d2b948",
+      "updatedAt": "2026-12-10T08:24:43Z"
+    },
+    {
       "n": 1052,
       "title": "prove: verify LoongArch EFI initrd range",
       "url": "https://github.com/asterinas/vostd/pull/1052",
       "head": "c8b9e92af48cfdc1a4e625dd351f518c257f4496",
-      "updatedAt": "2026-12-10T02:32:25Z"
-    },
-    {
-      "n": 1051,
-      "title": "prove: Verify LoongArch user context data operations",
-      "url": "https://github.com/asterinas/vostd/pull/1051",
-      "head": "3c92eeb662ed8019f9ac7807c22b7a435f4f76e6",
-      "updatedAt": "2026-12-10T02:43:53Z"
+      "updatedAt": "2026-12-10T09:08:58Z"
     },
     {
       "n": 1050,
       "title": "prove: verify NS16550A UART console driver",
       "url": "https://github.com/asterinas/vostd/pull/1050",
       "head": "100ff4c0e85dbf8b52bfae884e721b02a508bf20",
-      "updatedAt": "2026-12-09T12:43:51Z"
+      "updatedAt": "2026-12-10T04:47:01Z"
     },
     {
       "n": 1049,
       "title": "prove: verify IdSet iterators and remaining ktests",
       "url": "https://github.com/asterinas/vostd/pull/1049",
       "head": "dbd49bda17201d840dc56119faad8da443e2b509",
-      "updatedAt": "2026-12-09T12:43:49Z"
+      "updatedAt": "2026-12-10T04:45:56Z"
     },
     {
       "n": 1048,
       "title": "prove: verify x86 CPUID XSTATE and hypervisor query helpers",
       "url": "https://github.com/asterinas/vostd/pull/1048",
       "head": "ab464129269da429111a5145a3f8f72eb5928d46",
-      "updatedAt": "2026-12-09T12:43:47Z"
+      "updatedAt": "2026-12-10T04:43:30Z"
     },
     {
       "n": 1047,
       "title": "prove: verify RISC-V PLIC interrupt controller accessors",
       "url": "https://github.com/asterinas/vostd/pull/1047",
       "head": "7db6a30f225c12c098deba1ab825291877ebc675",
-      "updatedAt": "2026-12-09T12:43:44Z"
-    },
-    {
-      "n": 1046,
-      "title": "prove: Verify InterruptLevel query methods",
-      "url": "https://github.com/asterinas/vostd/pull/1046",
-      "head": "8111cf82bb56405f744e3fbf9d7eeddf65c2a65d",
-      "updatedAt": "2026-12-10T03:01:02Z"
+      "updatedAt": "2026-12-10T04:41:16Z"
     },
     {
       "n": 1045,
@@ -1483,8 +1483,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1026,
       "title": "prove: verify FIFO scheduler runqueue and LocalRunQueue contracts",
       "url": "https://github.com/asterinas/vostd/pull/1026",
-      "head": "3538d319ddfca565e506e66fcbd85acde89d6b15",
-      "updatedAt": "2026-12-02T08:23:35Z"
+      "head": "bf6286fb9681a393d93a5a1fb76a398a42f17653",
+      "updatedAt": "2026-12-10T04:37:25Z"
     },
     {
       "n": 1019,
@@ -1525,8 +1525,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 994,
       "title": "prove: verify bzImage EFI command-line loading and page allocation",
       "url": "https://github.com/asterinas/vostd/pull/994",
-      "head": "58a57af00197fac0f28aef85c2a38619218b9dc1",
-      "updatedAt": "2026-12-09T08:05:28Z"
+      "head": "551f5a74ba84207a9877b4ce0b64b4fca82bf2cb",
+      "updatedAt": "2026-12-10T14:21:54Z"
     },
     {
       "n": 986,
