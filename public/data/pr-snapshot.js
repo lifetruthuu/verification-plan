@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T11:36:36.590Z",
+  "generatedAt": "2026-12-10T03:15:02.358Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -108,7 +108,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -144,7 +144,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "FAILURE",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "失败"
     },
     {
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -252,7 +252,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "失败"
     },
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -306,7 +306,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -887,20 +887,20 @@ window.PLAN_PR_SNAPSHOT = {
     },
     {
       "n": 944,
-      "kind": "open",
+      "kind": "merged",
       "draft": false,
-      "head": "b58b0ba4c66d7f256b8466134956f3d4292795e4",
+      "head": "e272ea178ed7f1146efa6c90d764cb55cbbf1d4a",
       "title": "prove: verify RISC-V user context data operations",
-      "body": "## Summary\n\nVerify RISC-V user-space CPU context data operations in `arch::riscv::{cpu::context, trap::trap}` and enable `UserContextApiInternal` for `riscv64` in `ostd::user`, including:\n\n- Default zero initialization of `GeneralRegs` (`<GeneralRegs as Default>::default`).\n- General-purpose register access and modification (31 getter/setter pairs).\n- Exception extraction (`take_exception`), TLS pointer (`tls_pointer` / `set_tls_pointer`), and `UserContextApi` instruction/stack pointer accessors.\n- Trap frame snapshot (`UserContextApiInternal::as_trap_frame` with trait-level `as_trap_frame_spec` + `#[verifier::when_used_as_spec(as_trap_frame_spec)]`) and mutable register borrowing (`general_regs` / `general_regs_mut`).\n\nIntroduce `UserContextView` (`frame: TrapFrame`, `exception: Option<CpuException>`) to model context state. All mutating operations preserve unrelated fields.\n\n## Executable Code Changes\n\n- Replace the derived `Default` implementation on `GeneralRegs` with an equivalent explicit implementation (annotated with adjacent `Origin Rust: #[derive(Default)]`).\n- Enable `pub mod cpu;` and `pub mod trap;` in `ostd/src/arch/riscv/mod.rs` (commenting out unverified submodules/items in place).\n- In `ostd/src/user.rs`, widen `crate::arch::trap::TrapFrame` and `pub(crate) trait UserContextApiInternal` from `#[cfg(target_arch = \"x86_64\")]` to `#[cfg(any(target_arch = \"x86_64\", target_arch = \"riscv64\"))]` while LoongArch `arch::trap` remains disabled.\n\n## Trusted Boundaries\n\n- Zero trusted boundaries added: no `assume()`, `admit()`, `#[verifier::external_body]`, `assume_specification`, or `axiom fn` is introduced, and no `vstd_extra` / `Cargo.toml` / `Cargo.lock` changes are made.\n\n## Out of Scope\n\n- Hardware execution (`execute`), trap entry, `CpuException::new`, `FpuContext`, and interrupt/page-fault handling.\n- `UserContext`'s derived `Default` and `RawUserContext::default` (depend on unverified `arch::riscv::cpu::extension::has_extensions`).\n- `UserMode`, `ReturnReason`, and `UserModeHooks`.\r\n",
+      "body": "## Summary\n\nVerify RISC-V user-space CPU context data operations in `arch::riscv::{cpu::context, trap::trap}` and enable `UserContextApiInternal` for `riscv64` in `ostd::user`, including:\n\n- General-purpose register access and modification (31 getter/setter pairs).\n- Exception extraction (`take_exception`), TLS pointer (`tls_pointer` / `set_tls_pointer`), and `UserContextApi` instruction/stack pointer accessors.\n- Trap frame snapshot (`UserContextApiInternal::as_trap_frame` with trait-level `as_trap_frame_spec` + `#[verifier::when_used_as_spec(as_trap_frame_spec)]`) and mutable register borrowing (`general_regs` / `general_regs_mut`).\n\nIntroduce `UserContextView` (`frame: TrapFrame`, `exception: Option<CpuException>`) to model context state. All mutating operations preserve unrelated fields.\n\n## Executable Code Changes\n\n- Enable `pub mod cpu;` and `pub mod trap;` in `ostd/src/arch/riscv/mod.rs` (commenting out unverified submodules/items in place).\n- In `ostd/src/user.rs`, widen `crate::arch::trap::TrapFrame` and `pub(crate) trait UserContextApiInternal` from `#[cfg(target_arch = \"x86_64\")]` to `#[cfg(any(target_arch = \"x86_64\", target_arch = \"riscv64\"))]` while LoongArch `arch::trap` remains disabled.\n\n## Trusted Boundaries\n\n- Zero trusted boundaries added: no `assume()`, `admit()`, `#[verifier::external_body]`, `assume_specification`, or `axiom fn` is introduced, and no `vstd_extra` / `Cargo.toml` / `Cargo.lock` changes are made.\n\n## Out of Scope\n\n- Hardware execution (`execute`), trap entry, `CpuException::new`, `FpuContext`, and interrupt/page-fault handling.\n- `UserContext`'s derived `Default` and `RawUserContext::default` (depend on unverified `arch::riscv::cpu::extension::has_extensions`).\n- `UserMode`, `ReturnReason`, and `UserModeHooks`.\n",
       "url": "https://github.com/asterinas/vostd/pull/944",
-      "updatedAt": "2026-12-09T10:56:20Z",
-      "mergedAt": null,
-      "closedAt": null,
-      "mergeCommit": null,
-      "reviewDecision": "CHANGES_REQUESTED",
+      "updatedAt": "2026-12-09T12:28:05Z",
+      "mergedAt": "2026-12-09T12:24:17Z",
+      "closedAt": "2026-12-09T12:24:17Z",
+      "mergeCommit": "9e783d590698190bc6a60fc858768477948457ec",
+      "reviewDecision": null,
       "ciState": "SUCCESS",
-      "review": "需修改",
-      "gate": "BLOCKED",
+      "review": "无汇总结论",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1188,7 +1188,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1350,7 +1350,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1409,6 +1409,62 @@ window.PLAN_PR_SNAPSHOT = {
     }
   ],
   "candidates": [
+    {
+      "n": 1052,
+      "title": "prove: verify LoongArch EFI initrd range",
+      "url": "https://github.com/asterinas/vostd/pull/1052",
+      "head": "c8b9e92af48cfdc1a4e625dd351f518c257f4496",
+      "updatedAt": "2026-12-10T02:32:25Z"
+    },
+    {
+      "n": 1051,
+      "title": "prove: Verify LoongArch user context data operations",
+      "url": "https://github.com/asterinas/vostd/pull/1051",
+      "head": "3c92eeb662ed8019f9ac7807c22b7a435f4f76e6",
+      "updatedAt": "2026-12-10T02:43:53Z"
+    },
+    {
+      "n": 1050,
+      "title": "prove: verify NS16550A UART console driver",
+      "url": "https://github.com/asterinas/vostd/pull/1050",
+      "head": "100ff4c0e85dbf8b52bfae884e721b02a508bf20",
+      "updatedAt": "2026-12-09T12:43:51Z"
+    },
+    {
+      "n": 1049,
+      "title": "prove: verify IdSet iterators and remaining ktests",
+      "url": "https://github.com/asterinas/vostd/pull/1049",
+      "head": "dbd49bda17201d840dc56119faad8da443e2b509",
+      "updatedAt": "2026-12-09T12:43:49Z"
+    },
+    {
+      "n": 1048,
+      "title": "prove: verify x86 CPUID XSTATE and hypervisor query helpers",
+      "url": "https://github.com/asterinas/vostd/pull/1048",
+      "head": "ab464129269da429111a5145a3f8f72eb5928d46",
+      "updatedAt": "2026-12-09T12:43:47Z"
+    },
+    {
+      "n": 1047,
+      "title": "prove: verify RISC-V PLIC interrupt controller accessors",
+      "url": "https://github.com/asterinas/vostd/pull/1047",
+      "head": "7db6a30f225c12c098deba1ab825291877ebc675",
+      "updatedAt": "2026-12-09T12:43:44Z"
+    },
+    {
+      "n": 1046,
+      "title": "prove: Verify InterruptLevel query methods",
+      "url": "https://github.com/asterinas/vostd/pull/1046",
+      "head": "8111cf82bb56405f744e3fbf9d7eeddf65c2a65d",
+      "updatedAt": "2026-12-10T03:01:02Z"
+    },
+    {
+      "n": 1045,
+      "title": "prove: verify x86 IOMMU extended capability registers",
+      "url": "https://github.com/asterinas/vostd/pull/1045",
+      "head": "d9131cf8cdf0253aea77ef65bcfa0775f781e64b",
+      "updatedAt": "2026-12-09T12:34:51Z"
+    },
     {
       "n": 1041,
       "title": "prove: range intersection",
