@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T22:58:04.688Z",
+  "generatedAt": "2026-12-11T15:18:03.257Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1420,15 +1420,15 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1057,
       "title": "prove: Verify UserMode accessors and default hooks",
       "url": "https://github.com/asterinas/vostd/pull/1057",
-      "head": "7afc176cbce0fc9eedbbd913a2a47d5d69d2b948",
-      "updatedAt": "2026-12-10T08:24:43Z"
+      "head": "3f696e322bb1e56f7295a5a8e54fc97288e48d70",
+      "updatedAt": "2026-12-11T09:52:26Z"
     },
     {
       "n": 1052,
       "title": "prove: verify LoongArch EFI initrd range",
       "url": "https://github.com/asterinas/vostd/pull/1052",
       "head": "c8b9e92af48cfdc1a4e625dd351f518c257f4496",
-      "updatedAt": "2026-12-10T09:08:58Z"
+      "updatedAt": "2026-12-11T09:10:36Z"
     },
     {
       "n": 1050,
