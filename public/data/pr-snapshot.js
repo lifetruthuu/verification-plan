@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T14:22:36.648Z",
+  "generatedAt": "2026-12-15T14:02:54.861Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -36,7 +36,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -162,7 +162,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -234,7 +234,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -252,7 +252,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "FAILURE",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "失败"
     },
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -306,7 +306,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -378,7 +378,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -925,18 +925,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "3fa1733bec14bb3a479a011d25b870b1b5e94ae0",
+      "head": "bcc1dc891980446aed9da6a87af376146bbad454",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-07T15:35:06Z",
+      "updatedAt": "2026-12-15T07:35:42Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1410,25 +1410,32 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 1065,
-      "title": "prove: verify x86 vm",
-      "url": "https://github.com/asterinas/vostd/pull/1065",
-      "head": "135021fca43722f5759325be6966340e097661f2",
-      "updatedAt": "2026-12-14T08:42:52Z"
+      "n": 1068,
+      "title": "prove: detection of the remaining four x86 ISA extensions",
+      "url": "https://github.com/asterinas/vostd/pull/1068",
+      "head": "e41ee539663523985a8965f359a5905a55c302e1",
+      "updatedAt": "2026-12-15T05:58:17Z"
+    },
+    {
+      "n": 1067,
+      "title": "prove: Verify x86 KVM pvclock TSC frequency calculation",
+      "url": "https://github.com/asterinas/vostd/pull/1067",
+      "head": "33787dea5d8eca150725cba6083d97ae93a5fde8",
+      "updatedAt": "2026-12-15T07:32:13Z"
     },
     {
       "n": 1064,
       "title": "prove: verify trap frame accessors, user context conversions and CPU …",
       "url": "https://github.com/asterinas/vostd/pull/1064",
-      "head": "8066c65092a6422deacd492be82ccdaf6b2d8d69",
-      "updatedAt": "2026-12-14T06:42:38Z"
+      "head": "8ae62f7d906df3a4e224cfd37da7e30ff91faefc",
+      "updatedAt": "2026-12-15T09:33:43Z"
     },
     {
       "n": 1058,
       "title": "prove: Verify PVH boot metadata conversions",
       "url": "https://github.com/asterinas/vostd/pull/1058",
-      "head": "bc42ee366f39b8c7b658bc2e6ed892a9a9ad5221",
-      "updatedAt": "2026-12-10T08:26:07Z"
+      "head": "ddd4df919039b74e0ed52d95b43440b576c58a0a",
+      "updatedAt": "2026-12-15T08:56:07Z"
     },
     {
       "n": 1052,
@@ -1520,13 +1527,6 @@ window.PLAN_PR_SNAPSHOT = {
       "url": "https://github.com/asterinas/vostd/pull/995",
       "head": "3703dfe6f559fc34d57987924dbe1fcbbaa2aeb0",
       "updatedAt": "2026-12-08T16:06:45Z"
-    },
-    {
-      "n": 994,
-      "title": "prove: verify bzImage EFI command-line loading and page allocation",
-      "url": "https://github.com/asterinas/vostd/pull/994",
-      "head": "551f5a74ba84207a9877b4ce0b64b4fca82bf2cb",
-      "updatedAt": "2026-12-14T08:02:04Z"
     },
     {
       "n": 986,
