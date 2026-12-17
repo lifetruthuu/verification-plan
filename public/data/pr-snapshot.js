@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:00:45.404Z",
+  "generatedAt": "2026-12-17T13:19:23.466Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1413,8 +1413,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1074,
       "title": "prove: verify ARM CpuTrap decoding",
       "url": "https://github.com/asterinas/vostd/pull/1074",
-      "head": "e0838aafebe5644dd6707d3e7c9d5277b161b2d9",
-      "updatedAt": "2026-12-16T21:46:19Z"
+      "head": "1b03c9b57b10d8a499d0d4c855721092e147b9ea",
+      "updatedAt": "2026-12-17T10:38:25Z"
     },
     {
       "n": 1072,
@@ -1427,22 +1427,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1070,
       "title": "prove: Verify x86 Linux boot information conversions",
       "url": "https://github.com/asterinas/vostd/pull/1070",
-      "head": "62988ef38ce902cf9e9c3be0ba582014a67dceea",
-      "updatedAt": "2026-12-17T03:37:38Z"
-    },
-    {
-      "n": 1068,
-      "title": "prove: detection of the remaining four x86 ISA extensions",
-      "url": "https://github.com/asterinas/vostd/pull/1068",
-      "head": "e41ee539663523985a8965f359a5905a55c302e1",
-      "updatedAt": "2026-12-15T05:58:17Z"
-    },
-    {
-      "n": 1067,
-      "title": "prove: Verify x86 KVM pvclock TSC frequency calculation",
-      "url": "https://github.com/asterinas/vostd/pull/1067",
-      "head": "33787dea5d8eca150725cba6083d97ae93a5fde8",
-      "updatedAt": "2026-12-15T07:32:13Z"
+      "head": "cead2f8f0ee94158f906be64cfc065c00d8f3fd4",
+      "updatedAt": "2026-12-17T13:05:40Z"
     },
     {
       "n": 1052,
@@ -1498,7 +1484,7 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: TLB flush queue traversal and reset",
       "url": "https://github.com/asterinas/vostd/pull/1037",
       "head": "6f6339e88e9a9aa148af40534eb49f50a88bd123",
-      "updatedAt": "2026-12-17T02:12:12Z"
+      "updatedAt": "2026-12-17T09:18:42Z"
     },
     {
       "n": 1026,
@@ -1512,14 +1498,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
       "head": "83ba2aac0b7cc2dae0a3841374387097b04d8ff1",
-      "updatedAt": "2026-12-07T17:32:34Z"
+      "updatedAt": "2026-12-17T08:59:49Z"
     },
     {
       "n": 1010,
       "title": "prove: verify LoongArch serial MMIO register access",
       "url": "https://github.com/asterinas/vostd/pull/1010",
       "head": "37353f8af2c71980c8f1a62b5bad86b13a273b64",
-      "updatedAt": "2026-12-09T06:32:42Z"
+      "updatedAt": "2026-12-17T09:38:30Z"
     },
     {
       "n": 1004,
