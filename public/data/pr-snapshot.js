@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:49:34.284Z",
+  "generatedAt": "2026-12-21T15:38:54.948Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -378,7 +378,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -925,11 +925,11 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "ec8ddfb545362fc044459d3e6bbb645ce78e0b93",
+      "head": "8d54ed8c74f877ada47faee352fa132b2add84a9",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-21T05:45:27Z",
+      "updatedAt": "2026-12-21T06:59:35Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1386,7 +1386,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -1413,29 +1413,22 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1080,
       "title": "prove: verify x86 VMX capability checks and VMCS controls",
       "url": "https://github.com/asterinas/vostd/pull/1080",
-      "head": "6ad9f842138f3db8ef66dbf359d9e73e44335fb0",
-      "updatedAt": "2026-12-21T05:35:53Z"
-    },
-    {
-      "n": 1074,
-      "title": "prove: verify ARM CpuTrap decoding",
-      "url": "https://github.com/asterinas/vostd/pull/1074",
-      "head": "17c472ec5aced59d6e5edfafe2633f35a67fc7c9",
-      "updatedAt": "2026-12-21T05:45:39Z"
+      "head": "a0b195f7ceb82ec1bfd53168a9cd8e10cb01b1d5",
+      "updatedAt": "2026-12-21T09:25:08Z"
     },
     {
       "n": 1072,
       "title": "prove: verify ARM GICv3 distributor and redistributor MMIO accessors",
       "url": "https://github.com/asterinas/vostd/pull/1072",
       "head": "00c743956c35c0b909db8b551bf825c36b432fa6",
-      "updatedAt": "2026-12-16T13:06:21Z"
+      "updatedAt": "2026-12-21T09:31:18Z"
     },
     {
       "n": 1070,
       "title": "prove: Verify x86 Linux boot information conversions",
       "url": "https://github.com/asterinas/vostd/pull/1070",
       "head": "a5592e308ffcbc99f33064a17bdbfb6a51867702",
-      "updatedAt": "2026-12-21T05:48:42Z"
+      "updatedAt": "2026-12-21T05:50:13Z"
     },
     {
       "n": 1052,
@@ -1448,8 +1441,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1047,
       "title": "prove: verify RISC-V PLIC interrupt controller accessors",
       "url": "https://github.com/asterinas/vostd/pull/1047",
-      "head": "7db6a30f225c12c098deba1ab825291877ebc675",
-      "updatedAt": "2026-12-20T14:50:23Z"
+      "head": "8de33514a5b64ceb2fc07ca948550c6e0d379b33",
+      "updatedAt": "2026-12-21T10:46:24Z"
     },
     {
       "n": 1045,
@@ -1484,14 +1477,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
       "head": "07c7b6ee3dfb2ae8baeaa733784a4e892847822f",
-      "updatedAt": "2026-12-17T18:41:48Z"
+      "updatedAt": "2026-12-21T09:33:17Z"
     },
     {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
       "head": "4ba022ea9b910573e2485b4a65bfc4078912aa86",
-      "updatedAt": "2026-12-05T09:11:07Z"
+      "updatedAt": "2026-12-21T14:39:26Z"
     },
     {
       "n": 995,
@@ -1505,7 +1498,7 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: verify x86 I/O APIC register access and redirection entry masking",
       "url": "https://github.com/asterinas/vostd/pull/986",
       "head": "b116229058217d3dc87ecdb73ff78a1d484a703b",
-      "updatedAt": "2026-12-17T21:26:27Z"
+      "updatedAt": "2026-12-21T09:56:17Z"
     }
   ]
 };
