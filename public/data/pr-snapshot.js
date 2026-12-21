@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T21:43:06.166Z",
+  "generatedAt": "2026-12-21T05:49:34.284Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -277,18 +277,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 879,
       "kind": "open",
       "draft": true,
-      "head": "27efd7c490c6d6fb101b23e09f30dd48a637700b",
+      "head": "d45351c23378b20e4633f6bbd168b7cd4819c5b1",
       "title": "prove: add nested local IRQ guard protocol",
       "body": "## Summary\r\n\r\n  - Add `specs::task::irq`, a logical protocol for local IRQ state. `tracked_disable` saves the current IF state and increments the nesting depth. `tracked_restore` consumes an `IrqRestorePermission`\r\n  in reverse acquisition order and restores the saved state. `lemma_nested_restore` shows that a nested disable/restore round trip returns the state to its original value.\r\n  - In `ostd/src/arch/x86/irq.rs`, add trusted contracts for `enable_local`, `disable_local`, and `is_local_enabled`. They use a `LocalIrqHardware` resource that carries the CPU and IF state.\r\n  - In `ostd/src/trap/irq.rs`, remove `external_body` from `DisabledLocalIrqGuard::transfer_to` and replace it with a contract that Verus checks: after the transfer, the old instance's `was_enabled` is `false`.",
       "url": "https://github.com/asterinas/vostd/pull/879",
-      "updatedAt": "2026-12-01T12:58:07Z",
+      "updatedAt": "2026-12-21T02:39:02Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -378,7 +378,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "DIRTY",
       "ci": "成功"
     },
     {
@@ -925,18 +925,18 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 948,
       "kind": "open",
       "draft": false,
-      "head": "41abd151d917e898b09e36fb9e27778eb670e042",
+      "head": "ec8ddfb545362fc044459d3e6bbb645ce78e0b93",
       "title": "prove: verify bzImage payload encoding, decoding, and loading",
       "body": "# Verify bzImage payload encoding, decoding, and loading\r\n\r\n  ## Summary\r\n  - Verify the full bzImage payload path with Verus: **encoding → format selection → decoding → ELF segment loading**.\r\n  - Specify the gzip/zlib byte relations.\r\n  - The loader's executable flow is unchanged.\r\n  - Initialized segment snapshots are recorded only in erased (proof-only) state.\r\n\r\n  ## Trusted boundary (not covered by the proof)\r\n  - The codec models apply only to reviewed `Vec` / slice / default-codec instances.\r\n  - `alloc_at` is an explicit trusted boundary: on normal return it guarantees only that the slice has the requested length.\r\n  - Allocator correctness and global physical-memory ownership are outside the proof.\r\n\r\n  ## Compatibility fixes (no logic changes)\r\n  - Replace the removed `MaybeUninit::fill` with `write_filled`.\r\n  - Switch to `no_std_io2` and `tdx-guest 0.4`.\r\n  - Replace unsupported slice-rest patterns with equivalent length/index checks.\r\n  - Expose internal decoder types required by the verified trait contracts.\r\n  - Keep the original Rust code in adjacent `Origin` comments.\r\n\r\n  ## Supporting changes\r\n  - Gate the bzImage-only external models.\r\n  - Add `make verify-bzimage`.",
       "url": "https://github.com/asterinas/vostd/pull/948",
-      "updatedAt": "2026-12-16T04:49:55Z",
+      "updatedAt": "2026-12-21T05:45:27Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -997,54 +997,54 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 954,
       "kind": "open",
       "draft": false,
-      "head": "b35310976743f0c5785a11bcce3b3c2eaf28c741",
+      "head": "02e5a065849fc8476a9e1d8569df5f3a767642e9",
       "title": "prove: specify the x86 context switch FFI contract",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/954",
-      "updatedAt": "2026-12-09T06:47:36Z",
+      "updatedAt": "2026-12-21T02:30:46Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "UNKNOWN",
+      "gate": "CLEAN",
       "ci": "成功"
     },
     {
       "n": 955,
       "kind": "open",
       "draft": false,
-      "head": "8fb9744773a193e9ed59931b10c590fc0617c48f",
+      "head": "78f42d69770c3d2ea51d55c8b92514ea409c2ca8",
       "title": "prove: x86 idt construction",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/955",
-      "updatedAt": "2026-12-07T15:35:01Z",
+      "updatedAt": "2026-12-21T02:32:42Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
       "n": 956,
       "kind": "open",
       "draft": false,
-      "head": "caf9b86af169a4a99be2b45265e7a46b55954745",
+      "head": "89297b5229e3604d070ac9a53492f1e222a77b0e",
       "title": "prove: verify EFI setup relocation validation",
       "body": "",
       "url": "https://github.com/asterinas/vostd/pull/956",
-      "updatedAt": "2026-12-07T15:34:56Z",
+      "updatedAt": "2026-12-21T02:37:43Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1410,11 +1410,18 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
+      "n": 1080,
+      "title": "prove: verify x86 VMX capability checks and VMCS controls",
+      "url": "https://github.com/asterinas/vostd/pull/1080",
+      "head": "6ad9f842138f3db8ef66dbf359d9e73e44335fb0",
+      "updatedAt": "2026-12-21T05:35:53Z"
+    },
+    {
       "n": 1074,
       "title": "prove: verify ARM CpuTrap decoding",
       "url": "https://github.com/asterinas/vostd/pull/1074",
-      "head": "1b03c9b57b10d8a499d0d4c855721092e147b9ea",
-      "updatedAt": "2026-12-18T06:35:46Z"
+      "head": "17c472ec5aced59d6e5edfafe2633f35a67fc7c9",
+      "updatedAt": "2026-12-21T05:45:39Z"
     },
     {
       "n": 1072,
@@ -1427,29 +1434,15 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1070,
       "title": "prove: Verify x86 Linux boot information conversions",
       "url": "https://github.com/asterinas/vostd/pull/1070",
-      "head": "cead2f8f0ee94158f906be64cfc065c00d8f3fd4",
-      "updatedAt": "2026-12-18T04:35:00Z"
+      "head": "a5592e308ffcbc99f33064a17bdbfb6a51867702",
+      "updatedAt": "2026-12-21T05:48:42Z"
     },
     {
       "n": 1052,
       "title": "prove: verify LoongArch EFI initrd range",
       "url": "https://github.com/asterinas/vostd/pull/1052",
-      "head": "c8b9e92af48cfdc1a4e625dd351f518c257f4496",
-      "updatedAt": "2026-12-11T09:10:36Z"
-    },
-    {
-      "n": 1050,
-      "title": "prove: verify NS16550A UART console driver",
-      "url": "https://github.com/asterinas/vostd/pull/1050",
-      "head": "100ff4c0e85dbf8b52bfae884e721b02a508bf20",
-      "updatedAt": "2026-12-14T02:18:55Z"
-    },
-    {
-      "n": 1049,
-      "title": "prove: verify IdSet iterators and remaining ktests",
-      "url": "https://github.com/asterinas/vostd/pull/1049",
-      "head": "46bb93d1a698da64d1518e7e300ef17739a31745",
-      "updatedAt": "2026-12-20T19:06:53Z"
+      "head": "9c61e37a3822736b839377cfa656374e5be45a93",
+      "updatedAt": "2026-12-21T02:34:51Z"
     },
     {
       "n": 1047,
@@ -1462,15 +1455,15 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1045,
       "title": "prove: verify x86 IOMMU extended capability registers",
       "url": "https://github.com/asterinas/vostd/pull/1045",
-      "head": "d9131cf8cdf0253aea77ef65bcfa0775f781e64b",
-      "updatedAt": "2026-12-17T01:36:52Z"
+      "head": "c228e764ad2752bb0f784e4038bce5d9e2f1f281",
+      "updatedAt": "2026-12-21T02:30:46Z"
     },
     {
       "n": 1041,
       "title": "prove: range intersection",
       "url": "https://github.com/asterinas/vostd/pull/1041",
-      "head": "d1a9ae12233cdfe4354a9f6a1e93abd99b5ec611",
-      "updatedAt": "2026-12-09T08:14:21Z"
+      "head": "a3d824b87ada634360e67b16dcccdca27573d237",
+      "updatedAt": "2026-12-21T02:28:35Z"
     },
     {
       "n": 1037,
