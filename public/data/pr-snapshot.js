@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T00:44:23.269Z",
+  "generatedAt": "2026-12-22T14:14:36.670Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -1410,6 +1410,20 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
+      "n": 1083,
+      "title": "Concurrent page table locking mechanism",
+      "url": "https://github.com/asterinas/vostd/pull/1083",
+      "head": "85a41888b52c8b5a96cb78a466eb56b57442f959",
+      "updatedAt": "2026-12-22T10:32:44Z"
+    },
+    {
+      "n": 1082,
+      "title": "prove: Verify guest context access and VMCS event preparation",
+      "url": "https://github.com/asterinas/vostd/pull/1082",
+      "head": "477ec9309de4636d6abc6734c0269c88604d249e",
+      "updatedAt": "2026-12-22T09:12:35Z"
+    },
+    {
       "n": 1080,
       "title": "prove: verify x86 VMX capability checks and VMCS controls",
       "url": "https://github.com/asterinas/vostd/pull/1080",
@@ -1463,7 +1477,7 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: TLB flush queue traversal and reset",
       "url": "https://github.com/asterinas/vostd/pull/1037",
       "head": "6b2efae78cab5220e1455d37f40a9a6d0468b40f",
-      "updatedAt": "2026-12-17T19:58:05Z"
+      "updatedAt": "2026-12-22T06:39:01Z"
     },
     {
       "n": 1026,
@@ -1477,14 +1491,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
       "head": "8d86058a7a1b478f08736b10f82f6ffe0af4a1e9",
-      "updatedAt": "2026-12-21T18:47:54Z"
+      "updatedAt": "2026-12-22T07:39:30Z"
     },
     {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "4ba022ea9b910573e2485b4a65bfc4078912aa86",
-      "updatedAt": "2026-12-21T14:39:26Z"
+      "head": "49d6ffb0f58bd1b1dc5e58e57cf75859b422477f",
+      "updatedAt": "2026-12-22T09:50:39Z"
     },
     {
       "n": 995,
