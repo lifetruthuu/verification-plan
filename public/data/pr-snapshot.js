@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T13:58:03.974Z",
+  "generatedAt": "2026-12-23T23:08:03.094Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -288,7 +288,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -576,7 +576,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -936,7 +936,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1008,7 +1008,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": null,
       "ciState": "SUCCESS",
       "review": "无汇总结论",
-      "gate": "CLEAN",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1026,7 +1026,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1044,7 +1044,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "BLOCKED",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1080,7 +1080,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1278,7 +1278,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "DIRTY",
+      "gate": "UNKNOWN",
       "ci": "成功"
     },
     {
@@ -1421,14 +1421,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Let RCU roots start from a caller-supplied domain",
       "url": "https://github.com/asterinas/vostd/pull/1085",
       "head": "27bf64c6f1cb40e3ae2deb0775770d70e015d42b",
-      "updatedAt": "2026-12-23T00:49:14Z"
+      "updatedAt": "2026-12-23T19:50:37Z"
     },
     {
       "n": 1084,
       "title": "Add proof-carrying raw callbacks to `vstd_extra`",
       "url": "https://github.com/asterinas/vostd/pull/1084",
-      "head": "f119feeeeeaff724977f454c47f10f0b226f1d32",
-      "updatedAt": "2026-12-23T10:15:19Z"
+      "head": "38afafc1af6788bb1e3266879f7e0ddb20b5adea",
+      "updatedAt": "2026-12-23T20:04:55Z"
     },
     {
       "n": 1083,
@@ -1498,14 +1498,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: verify FIFO scheduler runqueue and LocalRunQueue contracts",
       "url": "https://github.com/asterinas/vostd/pull/1026",
       "head": "ff7ec4c162d68e4678e354ac749fa7a724a66510",
-      "updatedAt": "2026-12-23T08:46:07Z"
+      "updatedAt": "2026-12-23T19:19:52Z"
     },
     {
       "n": 1019,
       "title": "Sync pod with upstream Asterinas",
       "url": "https://github.com/asterinas/vostd/pull/1019",
-      "head": "d80761c4baf66eb7a2366a8eefce4e793ebb55d5",
-      "updatedAt": "2026-12-23T09:35:06Z"
+      "head": "bcbccbc9f8a65964f9c58378bdd8ea9b19e1f674",
+      "updatedAt": "2026-12-23T19:19:25Z"
     },
     {
       "n": 1004,
