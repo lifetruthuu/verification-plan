@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T06:17:18.470Z",
+  "generatedAt": "2026-12-25T14:05:31.546Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -846,7 +846,7 @@ window.PLAN_PR_SNAPSHOT = {
       "reviewDecision": "CHANGES_REQUESTED",
       "ciState": "SUCCESS",
       "review": "需修改",
-      "gate": "UNKNOWN",
+      "gate": "BLOCKED",
       "ci": "成功"
     },
     {
@@ -1410,13 +1410,6 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
-      "n": 1095,
-      "title": "sync: migrate NS16550A",
-      "url": "https://github.com/asterinas/vostd/pull/1095",
-      "head": "3fded56d7d0b14bd611efd6b60038d0a22ceeac1",
-      "updatedAt": "2026-12-25T05:34:18Z"
-    },
-    {
       "n": 1085,
       "title": "Let RCU roots start from a caller-supplied domain",
       "url": "https://github.com/asterinas/vostd/pull/1085",
@@ -1504,8 +1497,8 @@ window.PLAN_PR_SNAPSHOT = {
       "n": 1004,
       "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
       "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "4f0808d27789c239db3eddca8280feb42d560b49",
-      "updatedAt": "2026-12-24T10:25:45Z"
+      "head": "27617954431564900775e074da244070a497424d",
+      "updatedAt": "2026-12-25T11:00:54Z"
     },
     {
       "n": 995,
