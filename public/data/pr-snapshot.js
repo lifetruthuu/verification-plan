@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T06:50:09.435Z",
+  "generatedAt": "2026-12-28T22:36:28.298Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -1410,11 +1410,18 @@ window.PLAN_PR_SNAPSHOT = {
   ],
   "candidates": [
     {
+      "n": 1096,
+      "title": "Add a try-lock over native IRC11 atomics for the RCU monitor",
+      "url": "https://github.com/asterinas/vostd/pull/1096",
+      "head": "91ca8686265299a42bb9f6663be5a889a1640231",
+      "updatedAt": "2026-12-28T19:23:43Z"
+    },
+    {
       "n": 1085,
       "title": "Let RCU roots start from a caller-supplied domain",
       "url": "https://github.com/asterinas/vostd/pull/1085",
       "head": "27bf64c6f1cb40e3ae2deb0775770d70e015d42b",
-      "updatedAt": "2026-12-23T19:50:37Z"
+      "updatedAt": "2026-12-28T18:42:23Z"
     },
     {
       "n": 1083,
@@ -1428,21 +1435,21 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: Verify guest context access and VMCS event preparation",
       "url": "https://github.com/asterinas/vostd/pull/1082",
       "head": "477ec9309de4636d6abc6734c0269c88604d249e",
-      "updatedAt": "2026-12-22T09:12:35Z"
+      "updatedAt": "2026-12-28T19:28:28Z"
     },
     {
       "n": 1080,
       "title": "prove: verify x86 VMX capability checks and VMCS controls",
       "url": "https://github.com/asterinas/vostd/pull/1080",
       "head": "a0b195f7ceb82ec1bfd53168a9cd8e10cb01b1d5",
-      "updatedAt": "2026-12-21T09:25:08Z"
+      "updatedAt": "2026-12-28T19:30:29Z"
     },
     {
       "n": 1072,
       "title": "prove: verify ARM GICv3 distributor and redistributor MMIO accessors",
       "url": "https://github.com/asterinas/vostd/pull/1072",
       "head": "00c743956c35c0b909db8b551bf825c36b432fa6",
-      "updatedAt": "2026-12-21T09:31:18Z"
+      "updatedAt": "2026-12-28T21:55:06Z"
     },
     {
       "n": 1070,
