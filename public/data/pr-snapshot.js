@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T22:36:28.298Z",
+  "generatedAt": "2026-12-29T07:18:06.105Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -1435,14 +1435,14 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "prove: Verify guest context access and VMCS event preparation",
       "url": "https://github.com/asterinas/vostd/pull/1082",
       "head": "477ec9309de4636d6abc6734c0269c88604d249e",
-      "updatedAt": "2026-12-28T19:28:28Z"
+      "updatedAt": "2026-12-29T02:46:14Z"
     },
     {
       "n": 1080,
       "title": "prove: verify x86 VMX capability checks and VMCS controls",
       "url": "https://github.com/asterinas/vostd/pull/1080",
-      "head": "a0b195f7ceb82ec1bfd53168a9cd8e10cb01b1d5",
-      "updatedAt": "2026-12-28T19:30:29Z"
+      "head": "493b6c2da816cbe0950eef571413d9b121dc4f26",
+      "updatedAt": "2026-12-29T03:01:21Z"
     },
     {
       "n": 1072,
