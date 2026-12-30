@@ -1,6 +1,6 @@
 window.PLAN_PR_SNAPSHOT = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:42:17.900Z",
+  "generatedAt": "2026-12-30T19:40:08.109Z",
   "source": "https://github.com/asterinas/vostd",
   "prs": [
     {
@@ -1421,7 +1421,7 @@ window.PLAN_PR_SNAPSHOT = {
       "title": "Let RCU roots start from a caller-supplied domain",
       "url": "https://github.com/asterinas/vostd/pull/1085",
       "head": "27bf64c6f1cb40e3ae2deb0775770d70e015d42b",
-      "updatedAt": "2026-12-28T18:42:23Z"
+      "updatedAt": "2026-12-30T18:54:02Z"
     },
     {
       "n": 1083,
@@ -1492,13 +1492,6 @@ window.PLAN_PR_SNAPSHOT = {
       "url": "https://github.com/asterinas/vostd/pull/1019",
       "head": "bcbccbc9f8a65964f9c58378bdd8ea9b19e1f674",
       "updatedAt": "2026-12-23T19:19:25Z"
-    },
-    {
-      "n": 1004,
-      "title": "prove: verify frame-to-UFrame size and linked-list cursor operations",
-      "url": "https://github.com/asterinas/vostd/pull/1004",
-      "head": "27617954431564900775e074da244070a497424d",
-      "updatedAt": "2026-12-25T11:00:54Z"
     },
     {
       "n": 995,
